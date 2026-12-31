@@ -14,3 +14,8 @@ Curated screenshot library referenced by `rules/yoclinup.md` before frontend des
 
 ## Optional Future Structure
 When ready to organize, rename images to lowercase kebab-case by screen type (e.g., `do/dashboard-clean.png`, `dont/dashboard-card-on-card.png`) so agents can select matching examples before opening them.
+
+## Asset Provenance
+Use original mockups or images with clear redistribution rights. For third-party material, record the source, creator, and license or permission in this folder. A publicly viewable website screenshot is not automatically licensed for redistribution.
+
+- **Current set (`do/do-01.webp`..`do-14.webp`, `dont/dont-01.webp`..`dont-29.webp`):** Maintainer-confirmed original/permission-cleared visual reference set converted to WebP for repository distribution. Report any takedown or attribution concern privately via `SECURITY.md` or by opening an issue.

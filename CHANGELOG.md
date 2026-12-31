@@ -4,6 +4,23 @@ All notable changes to `yoncraft` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-31
+
+### Breaking Changes
+- Raised minimum Node.js engine requirement from `>=18` to `>=22` to match supported LTS releases tested in CI.
+
+### Added
+- A branded, color-safe YONCRAFT CLI header, numbered setup prompts, `--version`, and a cross-platform smoke check for copy installs and adapter updates.
+- Windows Chrome/Edge discovery, safe file URLs, and input/output collision protection in the PDF exporter.
+- Least-privilege CI permissions and macOS/Linux/Windows installer smoke coverage on supported Node LTS versions.
+- Provenance note for the current `benchmarks/do` and `benchmarks/dont` WebP reference set.
+
+### Changed
+- Pinned GitHub Actions to reviewed commit SHAs and pinned the CI YAML parser.
+- Removed Chrome's `--no-sandbox` flag and pinned the optional Mermaid CDN renderer to a patched release.
+- Aligned skill registry and security contribution rules around reviewed commit SHAs and user approval.
+- Made adapter updates staged and recoverable, with malformed marker blocks rejected before changing user files.
+
 ## [1.1.1] - 2026-12-31
 
 ### Changed

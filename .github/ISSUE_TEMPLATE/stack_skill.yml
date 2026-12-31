@@ -21,8 +21,11 @@ body:
   - type: input
     id: commit
     attributes:
-      label: Reviewed Commit SHA (recommended)
-      placeholder: "40-character SHA or release tag"
+      label: Reviewed Commit SHA
+      description: Use an exact 40-character commit SHA, not a moving tag.
+      placeholder: "40-character commit SHA"
+    validations:
+      required: true
   - type: textarea
     id: owns
     attributes:

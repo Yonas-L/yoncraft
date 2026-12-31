@@ -4,7 +4,7 @@
 # - Never auto-install arbitrary skills returned by web/registry search.
 # - Only install from exact verified source repositories with a pinned, reviewed commit SHA.
 # - Always ask explicit user approval before installing anything.
-# - Every entry has a graceful fallback so yoncraft works even with zero 3rd-party skills installed.
+# - Optional skills never become a core dependency; use an available fallback when listed.
 
 policy:
   allow_search_auto_install: false

@@ -8,16 +8,17 @@ Thanks for helping keep AI software engineering disciplined, low-token, and slop
    - Link the **exact official/verified source repository** (never registry search results).
    - Note whether it is **optional**, **host-specific**, or **stack-specific**.
    - Provide a **graceful fallback** so `yoncraft` works without it.
-   - Pin a reviewed commit SHA before recommending any scripted install.
+   - Pin a reviewed full commit SHA before recommending any install.
 3. **Zero AI slop:** No filler intros, no emoji UI decorations, no ASCII diagrams in docs (use Mermaid).
 4. **Run validation before opening a PR:**
    ```bash
    ./skills/yoncraft/scripts/validate-skill.sh
+   npm run smoke:install
    ```
 
 ## Great First Contributions
 - New **stack skill** entries in `skills/yoncraft/skills.yaml` (e.g., Django/FastAPI, Go, Rust, Flutter, Rails).
-- Clean, real-world **`do/` vs `dont/`** screenshot pairs for `skills/yoncraft/benchmarks/` (no copyrighted assets without permission).
+- Original or permission-cleared **`do/` vs `dont/`** examples for `skills/yoncraft/benchmarks/` (record third-party asset provenance in that folder).
 - Additional worked examples in `examples/`.
 
 ## Community

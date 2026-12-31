@@ -49,7 +49,7 @@ For a new project, the build order is foundations first: hosting and environment
 
 ## Install
 
-Install Node.js 18 or newer. The npm installer is the recommended route on all three operating systems; it uses copy mode by default, so it does not depend on symlink permissions.
+Install Node.js 22 or newer; use an active or maintenance LTS release for production. The npm installer is the recommended route on all three operating systems; it uses copy mode by default, so it does not depend on symlink permissions.
 
 The package is published as [`yoncraft` on npm](https://www.npmjs.com/package/yoncraft).
 
@@ -61,6 +61,10 @@ The package is published as [`yoncraft` on npm](https://www.npmjs.com/package/yo
 | Windows Command Prompt | `npx yoncraft` |
 
 The installer asks which agents to set up, whether to include `yoncraft-voice`, and whether to add persistent pointers to your agent instructions. On Windows, use `npx.cmd` in PowerShell if script execution policy blocks `npx`.
+
+The interactive setup uses a colored **YONCRAFT** wordmark and short numbered steps. It respects `NO_COLOR` and disables color when output is piped. Use `npx yoncraft --help` for flags or `npx yoncraft --version` to check the installed release.
+
+The CI workflow is configured to smoke-test copy installs and adapter updates on Windows, macOS, and Linux with Node 22 and 26.
 
 To install for all supported agents without prompts:
 

@@ -17,7 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { execFileSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TEMPLATE_PATH = path.resolve(__dirname, "../templates/pdf-template.html");
@@ -51,7 +51,8 @@ function escapeHtml(str) {
 
 function hasCommand(cmd) {
   try {
-    execFileSync("which", [cmd], { stdio: "ignore" });
+    const resolver = process.platform === "win32" ? "where.exe" : "which";
+    execFileSync(resolver, [cmd], { stdio: "ignore" });
     return true;
   } catch {
     return false;
@@ -59,17 +60,37 @@ function hasCommand(cmd) {
 }
 
 function findChrome() {
-  const candidates = [
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    "/Applications/Chromium.app/Contents/MacOS/Chromium",
-    "/usr/bin/google-chrome",
-    "/usr/bin/chromium",
-    "/usr/bin/chromium-browser",
-  ];
+  const candidates = process.platform === "win32"
+    ? [
+        process.env.PROGRAMFILES &&
+          path.join(process.env.PROGRAMFILES, "Google", "Chrome", "Application", "chrome.exe"),
+        process.env["PROGRAMFILES(X86)"] &&
+          path.join(process.env["PROGRAMFILES(X86)"], "Google", "Chrome", "Application", "chrome.exe"),
+        process.env.LOCALAPPDATA &&
+          path.join(process.env.LOCALAPPDATA, "Google", "Chrome", "Application", "chrome.exe"),
+        process.env.PROGRAMFILES &&
+          path.join(process.env.PROGRAMFILES, "Microsoft", "Edge", "Application", "msedge.exe"),
+        process.env["PROGRAMFILES(X86)"] &&
+          path.join(process.env["PROGRAMFILES(X86)"], "Microsoft", "Edge", "Application", "msedge.exe"),
+        process.env.LOCALAPPDATA &&
+          path.join(process.env.LOCALAPPDATA, "Microsoft", "Edge", "Application", "msedge.exe"),
+      ].filter(Boolean)
+    : [
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/Applications/Chromium.app/Contents/MacOS/Chromium",
+        "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+        "/usr/bin/google-chrome",
+        "/usr/bin/microsoft-edge",
+        "/usr/bin/chromium",
+        "/usr/bin/chromium-browser",
+      ];
   for (const c of candidates) {
     if (fs.existsSync(c)) return c;
   }
-  for (const cmd of ["google-chrome", "chromium", "chromium-browser"]) {
+  const commands = process.platform === "win32"
+    ? ["chrome.exe", "msedge.exe", "chromium.exe"]
+    : ["google-chrome", "chromium", "chromium-browser"];
+  for (const cmd of commands) {
     if (hasCommand(cmd)) return cmd;
   }
   return null;
@@ -282,9 +303,33 @@ function main() {
     process.exit(1);
   }
 
-  const outputPath = path.resolve(
-    positional[1] || inputPath.replace(/\.md$/i, ".pdf")
-  );
+  const inputExtension = path.extname(inputPath);
+  const inputStem = inputExtension
+    ? inputPath.slice(0, -inputExtension.length)
+    : inputPath;
+  const outputPath = path.resolve(positional[1] || `${inputStem}.pdf`);
+  const htmlOutputPath = path.extname(outputPath).toLowerCase() === ".pdf"
+    ? `${outputPath.slice(0, -4)}.html`
+    : outputPath;
+  const finalOutputPath = flags.htmlOnly ? htmlOutputPath : outputPath;
+  const canonicalInput = fs.realpathSync(inputPath);
+  let canonicalOutput = path.resolve(finalOutputPath);
+  let outputAliasesInput = false;
+  if (fs.existsSync(finalOutputPath)) {
+    const inputStats = fs.statSync(inputPath);
+    const outputStats = fs.statSync(finalOutputPath);
+    outputAliasesInput = inputStats.dev === outputStats.dev &&
+      inputStats.ino !== 0 && inputStats.ino === outputStats.ino;
+    canonicalOutput = fs.realpathSync(finalOutputPath);
+  }
+  const normalizedInput = process.platform === "win32" ? canonicalInput.toLowerCase() : canonicalInput;
+  const normalizedOutput = process.platform === "win32"
+    ? canonicalOutput.toLowerCase()
+    : canonicalOutput;
+  if (outputAliasesInput || normalizedInput === normalizedOutput) {
+    console.error("Input and output paths must be different; the source file was not changed.");
+    process.exit(1);
+  }
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "yoncraft-pdf-"));
 
   try {
@@ -312,13 +357,11 @@ function main() {
       .replace("{{CONTENT_HTML}}", contentHtml);
 
     if (flags.mermaidCdn && usedMermaidFallback) {
-      const script = `<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs'; mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>`;
+      const script = `<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.16.1/dist/mermaid.esm.min.mjs'; mermaid.initialize({ startOnLoad: true, securityLevel: 'strict', theme: 'neutral' });</script>`;
       html = html.replace("</body>", `${script}\n</body>`);
     }
 
-    const htmlPath = flags.htmlOnly
-      ? outputPath.replace(/\.pdf$/i, ".html")
-      : path.join(tmpDir, "doc.html");
+    const htmlPath = flags.htmlOnly ? htmlOutputPath : path.join(tmpDir, "doc.html");
     fs.writeFileSync(htmlPath, html, "utf8");
 
     if (flags.htmlOnly) {
@@ -337,14 +380,14 @@ function main() {
     const chromeArgs = [
       "--headless=new",
       "--disable-gpu",
-      "--no-sandbox",
+      "--disable-dev-shm-usage",
       "--no-pdf-header-footer",
       `--print-to-pdf=${outputPath}`,
     ];
     if (flags.mermaidCdn && usedMermaidFallback) {
       chromeArgs.push("--virtual-time-budget=8000");
     }
-    chromeArgs.push(`file://${htmlPath}`);
+    chromeArgs.push(pathToFileURL(htmlPath).href);
 
     execFileSync(chrome, chromeArgs, { stdio: "pipe" });
 

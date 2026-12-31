@@ -11,7 +11,14 @@ Include:
 - Potential impact and suggested fix (if known)
 
 ## Supply-Chain Policy
-`yoncraft` intentionally forbids auto-installing arbitrary skills from search results. Any PR proposing an external skill in `skills/yoncraft/skills.yaml` must reference an exact verified repository and provide a safe fallback.
+`yoncraft` forbids auto-installing skills from search results. Any PR proposing an external skill in `skills/yoncraft/skills.yaml` must:
+
+- Identify the exact verified source repository.
+- Pin and review a full commit SHA before recommending an install.
+- Mark the skill's scope and provide a fallback when it is optional.
+- Require explicit user approval before installation.
+
+Search results are discovery only; they are never install sources.
 
 ## Supported Versions
 | Version | Supported |

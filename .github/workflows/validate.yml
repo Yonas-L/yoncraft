@@ -1,28 +1,32 @@
-name: Validate yoncraft
+name: Validate Yoncraft
 
 on:
   push:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - name: Install PyYAML
-        run: pip install pyyaml
-      - name: Run yoncraft validator
+      - name: Install pinned YAML validator
+        run: python -m pip install --disable-pip-version-check "PyYAML==6.0.5"
+      - name: Run repository validator
         run: ./skills/yoncraft/scripts/validate-skill.sh
-      - name: Smoke-test interactive CLI (dry-run)
+      - name: Smoke-test CLI preview
         run: node bin/yoncraft.mjs --target all --no-voice --adapters --dry-run --yes
-      - name: Smoke-test export-pdf.mjs (HTML mode)
+      - name: Smoke-test HTML export
         run: |
           node skills/yoncraft/scripts/export-pdf.mjs \
             examples/sample-project/YoncraftGuide.md \
@@ -32,3 +36,20 @@ jobs:
             --status "locked" \
             --html-only
           test -s /tmp/sample-guide.html
+
+  cli-install:
+    name: CLI install (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [22, 26]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Smoke-test copy install and adapter updates
+        run: node skills/yoncraft/scripts/smoke-install.mjs

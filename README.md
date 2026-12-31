@@ -48,7 +48,7 @@ No jumping to frontend before foundations are locked:
 Clone once, then link or copy into the agent(s) you use:
 
 ```bash
-git clone https://github.com/<your-handle>/yoncraft.git
+git clone https://github.com/Yonas-L/yoncraft.git
 cd yoncraft
 
 # Pick one or more targets: antigravity | claude | codex | gemini | all

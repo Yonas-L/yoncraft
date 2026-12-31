@@ -4,6 +4,12 @@ All notable changes to `yoncraft` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] - 2026-12-31
+
+### Changed
+- Added a copy-paste **Quick start with your agent** prompt to `README.md`.
+- Added the interactive CLI preview screenshot (`assets/cli-preview.png`) using an absolute raw GitHub URL so it renders on both GitHub and npm.
+
 ## [2.0.0] - 2026-12-31
 
 ### Breaking Changes

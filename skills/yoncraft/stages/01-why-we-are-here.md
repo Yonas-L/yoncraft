@@ -12,6 +12,7 @@
    - **Delivery timeline:** Target launch date or time budget.
    - **Hard constraints:** Any existing systems, data, regulations, or non-negotiables?
 2. **Wait for the user's answers.** Do not assume answers to skip ahead.
+   - If `grill-me` is installed, use it only when the user wants a deeper interview or an important choice remains unclear; otherwise keep this stage's question batch.
 3. **Research market reality & competitors:**
    - Use built-in web search (or `agent-browser` if installed) to find how other companies/projects solve the same problem.
    - Optional: delegate deep multi-query research to a read-only subagent returning a crisp summary table.

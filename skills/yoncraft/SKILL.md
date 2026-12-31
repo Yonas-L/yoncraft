@@ -45,6 +45,7 @@ Each stage's file defines its actions and exit gate. Do not skip an unanswered u
 
 - Treat `YoncraftGuide.md` as the project decision record and domain `progress.md` as execution status. Keep both concise and current when decisions or tracked work change.
 - Do not start implementation that depends on unresolved blueprint decisions. Stage 05 defines the build order.
+- Use optional specialist skills only when their registry trigger matches; follow Yoncraft's local rule or fallback when one is unavailable.
 - Framework skills own framework-specific idioms and tooling. Yoncraft owns lifecycle gates, project records, and its domain rules. If they conflict with a user-approved decision, surface the conflict before changing the decision.
 - Never install an external skill from search results. Check `skills.yaml`; use an exact reviewed source and pinned commit, get explicit user approval, or use the listed fallback.
 - Report only verification actually performed. Record the command or scenario and its result when updating progress.

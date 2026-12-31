@@ -1,143 +1,120 @@
 # yoncraft
 
-**AI can do much more. The problem is beyond prompts — it is guidance and decisions.**
+**AI can do a lot. The hard part is giving it the right guidance and decisions.**
 
-Tired of AI agents jumping straight into code before understanding what you're even building?
-Tired of burning tokens while your agent re-reads the entire repo every chat, skips tests, ignores security, and hands you the same glowing purple card-on-card "System Live" UI?
+I built Yoncraft because I was tired of seeing coding agents jump into implementation before the problem was clear, lose important decisions between chats, and reread the same project every session. Better prompts alone did not fix that. I wanted a workflow that helps an agent understand what it is building, keep the decisions easy to find, and pick up where it left off.
 
-**`yoncraft` fixes that.**
+Yoncraft is an open-source project workflow for Antigravity, Claude Code, Codex, and Gemini CLI. Use the full lifecycle for a new project or a substantial redesign. For a small change in an existing project, resume from its guide and current progress instead of restarting discovery.
 
-It is an open-source engineering workflow that teaches **Antigravity, Claude Code, Codex, and Gemini CLI** to think and build like a real software engineer — asking the right questions first, making real architecture decisions, orchestrating the best existing skills, tracking progress cleanly, and refusing to ship AI slop.
+## Why use it
 
-Use the full lifecycle for a new project or substantial redesign. For a scoped change in an existing project, resume from its guide and active progress instead of restarting completed planning stages.
+- **Make the big calls before they turn into code.** Work through discovery, feasibility, and architecture, with the user involved at the decision gates.
+- **Keep project context between sessions.** `YoncraftGuide.md` holds decisions; domain `progress.md` files show what is next.
+- **Spend context where it matters.** The core skill routes to one stage and the relevant rules instead of loading everything at once.
+- **Keep specialist skills useful.** Yoncraft can hand off framework or design work to a matching skill and still has built-in guidance when that skill is missing.
+- **Give people a readable plan.** Keep the Markdown guide concise for agents and export a polished PDF for review.
 
----
+## How I put it together
 
-## What's Inside (Two Skills)
+The core skill is a short router. Detailed stage instructions, engineering rules, and templates live in separate files and load only when needed. Each stage has a clear outcome and pauses when a decision needs the user's input. This keeps the workflow understandable without making every coding task run through every stage.
 
-| Skill | Purpose |
-| :--- | :--- |
-| **`yoncraft`** | Gated lifecycle orchestrator: Discovery -> Feasibility -> Architecture (Top 3) -> Locked Blueprint (`.md` + `.pdf`) -> Hierarchical `SKILL.md` + `progress.md` tree, plus strict rules for UI (`yoclinup.md`), backend QA, modularity, scalability, and security. |
-| **`yoncraft-voice`** | Opt-in chat persona: human, direct, minimal, enthusiastic, lightly sarcastic, adaptive (technical vs. plain-English metaphors). Stays in **chat only** — never leaks into code, commits, specs, or PDFs. |
+I also took inspiration from specialist skills without copying their full instructions into Yoncraft:
 
----
+- **`grill-me`:** sharpen important product and architecture choices with focused questions. Yoncraft uses that idea at its decision points; the normal flow stays concise, and the skill is optional.
+- **`awwwards`:** bring a clear concept and deliberate visual craft to showcase work. Yoncraft routes to it for brand, portfolio, and landing-page projects while keeping usability and accessibility in view.
+- **Visual review skills such as `jury`:** use screenshots, responsive behavior, accessibility, and browser evidence to guide fixes instead of relying on a vague "looks good" check. Deeper scoring stays optional.
+- **Framework skills:** let them own their framework's idioms and tools; Yoncraft handles the project workflow and decision record around them.
 
-## Why Dual Artifacts (`.md` + `.pdf`)
+The goal is to coordinate specialists, not recreate or bundle them. The optional skills are listed in `skills/yoncraft/skills.yaml`; the core workflow remains usable when they are not installed.
 
-- **`.md` is for the AI agent** — terse tables, exact paths, checklists, and explicit gates. Built for low tokens and zero ambiguity.
-- **`.pdf` is for the human** — clean editorial HTML-to-A4 export with rendered Mermaid SVG diagrams, open whitespace, zero border-on-border boxes, and zero AI slop.
+## What's included
 
----
+| Skill | What it does |
+| --- | --- |
+| **`yoncraft`** | Guides software projects from discovery to implementation, with staged decisions, project memory, and on-demand engineering rules. |
+| **`yoncraft-voice`** | Optional chat persona. It keeps its tone in conversation and out of code, specifications, commits, and PDFs. |
 
-## Lifecycle at a Glance
+## Workflow at a glance
 
 ```mermaid
 flowchart LR
-    S0["00 Bootstrap<br/>Check skills & repo"] --> S1["01 Why We Are Here<br/>Problem, market, PDF"]
-    S1 --> S2["02 Feasibility<br/>Budget, infra, diagrams"]
-    S2 --> S3["03 Architecture<br/>Top 3 options"]
-    S3 --> S4["04 Final Blueprint<br/>Locked MD + PDF"]
-    S4 --> S5["05 Scaffold & Run<br/>SKILL.md + progress.md tree"]
+    S0["00 Bootstrap<br/>Check project and skills"] --> S1["01 Discovery<br/>Problem and users"]
+    S1 --> S2["02 Feasibility<br/>Constraints and risks"]
+    S2 --> S3["03 Architecture<br/>Compare options"]
+    S3 --> S4["04 Blueprint<br/>Confirm decisions"]
+    S4 --> S5["05 Scaffold and build<br/>Track execution"]
 ```
 
-No jumping to frontend before foundations are locked:
-**hosting -> dev/staging -> GitHub/CI/CD -> DB design & ERD -> backend (dynamic user stories + tests) -> API -> frontend (`yoclinup.md`) / SEO / extras.**
+For a new project, the build order is foundations first: hosting and environments, repo and CI/CD, database and ERD, backend stories and tests, API contracts, then frontend, SEO, and other approved scope.
 
----
+## Install
 
-## Quick Install
+Install Node.js 18 or newer. The npm installer is the recommended route on all three operating systems; it uses copy mode by default, so it does not depend on symlink permissions.
 
-### Interactive (recommended — zero clone needed)
+The package is published as [`yoncraft` on npm](https://www.npmjs.com/package/yoncraft).
+
+| System and shell | Interactive setup |
+| --- | --- |
+| macOS Terminal | `npx yoncraft` |
+| Linux terminal | `npx yoncraft` |
+| Windows PowerShell | `npx.cmd yoncraft` |
+| Windows Command Prompt | `npx yoncraft` |
+
+The installer asks which agents to set up, whether to include `yoncraft-voice`, and whether to add persistent pointers to your agent instructions. On Windows, use `npx.cmd` in PowerShell if script execution policy blocks `npx`.
+
+To install for all supported agents without prompts:
+
 ```bash
-npx yoncraft
-```
-*(Prompts you for: which agent(s) to install for, whether to include `yoncraft-voice`, `copy` vs. `symlink`, and whether to persist pointers in global `AGENTS.md` / `CLAUDE.md` / `GEMINI.md`.)*
-
-You can also run it directly from GitHub:
-```bash
-npx github:Yonas-L/yoncraft
+npx --yes yoncraft --target all --mode copy --yes
 ```
 
-Non-interactive flags (for scripts / power users):
-```bash
-npx yoncraft --target antigravity,claude --no-voice --adapters --yes
-npx yoncraft --dry-run --target all
-```
+### From a local clone
 
-### From a local git clone (best for contributors / symlink mode)
+macOS and Linux can use the shell installer:
+
 ```bash
 git clone https://github.com/Yonas-L/yoncraft.git
 cd yoncraft
-
-# Pick one or more targets: antigravity | claude | codex | gemini | all
 ./install.sh --target all --mode symlink
 ```
 
-To install only the engineering skill (without `yoncraft-voice`):
+On Windows PowerShell, run the Node installer directly:
 
-```bash
-./install.sh --target claude --mode copy --no-voice
+```powershell
+git clone https://github.com/Yonas-L/yoncraft.git
+cd yoncraft
+node .\bin\yoncraft.mjs
 ```
 
-To persist **`yoncraft-voice`** and the **`yoncraft`** pointer on new chats, either choose **yes** in the interactive installer (`--adapters`) or copy the matching adapter from `adapters/` into your project or global agent instructions:
+Git Bash or WSL can run `./install.sh` too. Symlink mode is useful for local development; copy mode is the safer default for a normal installation.
 
-- `adapters/AGENTS.md` -> Codex / Antigravity / generic agents
-- `adapters/CLAUDE.md` -> Claude Code
-- `adapters/GEMINI.md` -> Gemini CLI
+Supported targets are `antigravity`, `claude`, `codex`, and `gemini`. To skip the chat persona, add `--no-voice`. To install without the interactive prompts, use `--yes`.
 
----
+## Two project artifacts
 
-## Repository Structure
+- **Markdown** is the agent's source of truth: decisions, exact paths, and progress.
+- **PDF** is the review copy for people: A4 layout with rendered Mermaid diagrams when the required tooling is available.
 
-```text
-yoncraft/
-├── README.md
-├── CONTRIBUTING.md
-├── LICENSE
-├── install.sh
-├── .github/workflows/         # Automated validation CI
-├── adapters/                  # Thin root-rule pointers (AGENTS, CLAUDE, GEMINI)
-├── examples/                  # Sample completed YoncraftGuide.md + progress.md
-└── skills/
-    ├── yoncraft/
-    │   ├── SKILL.md           # Lean core orchestrator (always loaded)
-    │   ├── skills.yaml        # Pinned, evidence-based skill registry + fallbacks
-    │   ├── stages/            # 00-bootstrap -> 05-scaffold-and-run (on-demand)
-    │   ├── rules/             # yoclinup, engineering, backend-and-qa, performance, security
-    │   ├── templates/         # Guide, progress, user stories, domain skill, HTML->PDF
-    │   ├── benchmarks/        # ui/do/ & ui/dont/ visual reference library spec
-    │   └── scripts/           # check-skills.sh, export-pdf.mjs, validate-skill.sh
-    └── yoncraft-voice/
-        └── SKILL.md           # Opt-in chat persona (persists across new chats)
-```
-
-## Export Any `.md` Guide to Clean A4 PDF
+Export the sample guide with:
 
 ```bash
 node skills/yoncraft/scripts/export-pdf.mjs examples/sample-project/YoncraftGuide.md /tmp/YoncraftGuide.pdf \
   --project "Kora Inventory" --stage "Stage 04" --status "locked"
 ```
 
-Uses headless Chrome/Chromium directly (zero npm dependencies). If `mmdc` (`@mermaid-js/mermaid-cli`) is installed, Mermaid blocks render to offline inline SVG; or pass `--mermaid-cdn` to render via Mermaid in headless Chrome.
+The exporter uses headless Chrome or Chromium and has no npm dependencies. If `mmdc` is installed, Mermaid renders to inline SVG; `--mermaid-cdn` is another option when network access is available.
 
----
+## Skill safety
 
-## Contributing
+The CLI installs Yoncraft and, if selected, `yoncraft-voice`; it does not auto-install third-party skills. The registry marks optional specialists and fallbacks. Before adding an external skill to a project, check its exact source, review and pin a commit, and get the user's approval. Search results alone are never an install source.
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). See a worked example in [examples/sample-project/YoncraftGuide.md](./examples/sample-project/YoncraftGuide.md).
+## Repository layout
 
----
+```text
+skills/yoncraft/          Core router, stages, rules, templates, registry, scripts
+skills/yoncraft-voice/    Optional chat persona
+adapters/                 Persistent pointers for supported agents
+examples/                 Sample guide and progress records
+```
 
-## Skill Supply-Chain Security
-
-`yoncraft` **never auto-installs arbitrary skills from search results**. Lookalike/malicious packages have targeted skill registries before. Every external skill in `skills/yoncraft/skills.yaml` lists:
-- exact source repository,
-- review/pin policy (pin a reviewed commit SHA),
-- explicit user approval before installation,
-- a built-in fallback if skipped.
-
----
-
-## License
-
-MIT — see [LICENSE](./LICENSE).
+See [CONTRIBUTING.md](./CONTRIBUTING.md) to contribute. The project is MIT licensed; see [LICENSE](./LICENSE).

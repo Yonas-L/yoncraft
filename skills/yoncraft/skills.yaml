@@ -33,7 +33,7 @@ tiers:
       optional:
         - id: grill-me
           required: false
-          note: "Optional structured interview skill for resolving design decisions during Stages 01–03."
+          note: "Use only for a deeper interview or an important unresolved choice in Stages 01–03; otherwise use Yoncraft's concise question batches."
           fallback: "Use yoncraft Stage 01–03 question batches directly."
         - id: grill-with-docs
           required: false

@@ -16,6 +16,7 @@
 3. **List "Worth Structuring Right Early":**
    - Small decisions that are cheap today and painful to retrofit later (e.g., UUID/ULID vs. int IDs, soft deletes/audit logs, API versioning, strict env separation, auth boundary, money stored as integer minor units).
 4. **Identify candidate stack skills** from `skills.yaml` (e.g., `laravel-boost` + `laravel-best-practices` + `testing-best-practices` for Laravel, `vercel-react-best-practices` for React/Next.js) so the user knows what ecosystem skills will activate once decided.
+   - If the user is unsure about a high-impact tradeoff and `grill-me` is installed, use it to refine that choice; otherwise keep the stage's comparison and recommendation concise.
 5. **Pause and await the user's decision.**
 
 ## Exit Gate

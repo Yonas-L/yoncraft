@@ -1,0 +1,8 @@
+.DS_Store
+*.log
+*.tmp
+node_modules/
+__pycache__/
+.env
+.env.*
+*.local.md

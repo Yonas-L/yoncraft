@@ -1,0 +1,117 @@
+# yoncraft — External Skill Registry & Supply-Chain Policy
+#
+# SECURITY POLICY (NON-NEGOTIABLE):
+# - Never auto-install arbitrary skills returned by web/registry search.
+# - Only install from exact verified source repositories with a pinned, reviewed commit SHA.
+# - Always ask explicit user approval before installing anything.
+# - Every entry has a graceful fallback so yoncraft works even with zero 3rd-party skills installed.
+
+policy:
+  allow_search_auto_install: false
+  require_pinned_commit: true
+  require_user_approval: true
+  check_existing_first: true
+
+tiers:
+  # Host-specific or optional token helpers — NEVER mandatory across all agents.
+  token_and_host_optional:
+    - id: agy-fast
+      host: antigravity-only
+      required: false
+      note: "MCP batching/outline plugin for Antigravity only. Savings figures are author-reported; skip on Claude Code / Codex / Gemini CLI."
+      fallback: "Use built-in narrow read/search tools and avoid full-file dumps."
+
+    - id: caveman
+      host: any
+      required: false
+      note: "Optional terse-output mode (~8.5% fewer output tokens in JetBrains test with forced mode, no measurable quality drop)."
+      fallback: "Keep responses minimal via yoncraft-voice and terse .md templates."
+
+  # Core job picks — checked during Stage 00 (bootstrap).
+  by_job:
+    research:
+      preferred:
+        - id: built-in-web-search
+          required: true
+          type: host-capability
+          fallback: "Ask user for links/context if host has no web search."
+      optional:
+        - id: agent-browser
+          required: false
+          note: "Useful for live competitor pages and visual verification."
+          fallback: "Built-in web search / fetch."
+
+    pdf:
+      preferred:
+        - id: html-to-a4-pdf
+          required: true
+          type: built-in-template
+          path: "templates/pdf-template.html"
+          note: "Editorial HTML -> headless Chrome/Playwright A4 PDF with inline Mermaid SVGs. Zero framework dependency."
+      optional:
+        - id: anthropic-pdf
+          required: false
+          note: "Optional PDF manipulation/extraction helper if installed."
+        - id: manual-creation
+          required: false
+          note: "Recommended local/optional skill for screenshot-backed user training manuals and handover PDFs."
+        - id: laravel-pdf
+          required: false
+          stack: laravel
+          note: "Optional when the target project itself is Laravel (Spatie Browsershot/HTML->PDF)."
+
+    diagrams:
+      preferred:
+        - id: mermaid
+          required: true
+          type: built-in-syntax
+          note: "Plain Mermaid inside .md files; rendered to SVG when exporting the human .pdf. Never use ASCII arrows in final docs."
+      optional:
+        - id: archify
+          required: false
+          note: "Optional enhanced architecture diagram generator."
+
+    frontend:
+      preferred:
+        - id: impeccable
+          required: false
+          recommended_default: true
+          note: "Default UI/design craft skill. Independent benchmarks conflict between impeccable and ui-ux-pro-max; test both on one real screen if unsure."
+          fallback: "Enforce rules/yoclinup.md + benchmarks/ directly."
+      optional:
+        - id: ui-ux-pro-max
+          required: false
+          note: "Strong alternate design-system/palette/UX guideline skill."
+        - id: frontend-design
+          required: false
+          note: "Optional distinctive visual direction helper."
+
+    visual_qa:
+      preferred:
+        - id: agent-browser
+          required: false
+          note: "Browser automation for live UI/responsive/interaction verification."
+          fallback: "Playwright CLI script or manual screenshot audit checklist."
+      optional:
+        - id: web-design-guidelines
+          required: false
+          note: "Optional automated UI/accessibility guideline audit."
+
+  # Stack skills — discovered & activated in Stage 04 / 05 ONLY when that stack is chosen.
+  # Add exact verified source repo + pinned commit SHA before distributing an auto-install entry.
+  stack_examples:
+    - stack: laravel
+      skills:
+        - id: laravel-boost
+          owns: "Laravel idioms, Artisan generators, Pest/PHPUnit testing, Eloquent conventions"
+          note: "Official Laravel ecosystem guidance."
+        - id: pest-testing
+          owns: "Pest test syntax and assertions"
+
+    - stack: react-nextjs
+      skills:
+        - id: vercel-react-best-practices
+          owns: "React/Next.js rendering, server/client boundaries, performance idioms"
+
+    - stack: generic-other
+      note: "For Django/FastAPI, Go, Rust, Flutter, etc., ask the user to approve any exact official skill repo before installing. Record active stack skills inside YoncraftGuide.md."

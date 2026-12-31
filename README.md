@@ -88,6 +88,10 @@ The installer asks which agents to set up, whether to include `yoncraft-voice`, 
 
 The interactive setup uses a colored **YONCRAFT** wordmark and short numbered steps. It respects `NO_COLOR` and disables color when output is piped. Use `npx yoncraft --help` for flags or `npx yoncraft --version` to check the installed release.
 
+<p align="center">
+  <img src="./assets/cli-preview.png" alt="yoncraft interactive CLI setup showing the YONCRAFT wordmark and agent target selector" width="640" />
+</p>
+
 The CI workflow is configured to smoke-test copy installs and adapter updates on Windows, macOS, and Linux with Node 22 and 26.
 
 To install for all supported agents without prompts:

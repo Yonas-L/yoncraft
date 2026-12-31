@@ -19,3 +19,8 @@ Thanks for helping keep AI software engineering disciplined, low-token, and slop
 - New **stack skill** entries in `skills/yoncraft/skills.yaml` (e.g., Django/FastAPI, Go, Rust, Flutter, Rails).
 - Clean, real-world **`do/` vs `dont/`** screenshot pairs for `skills/yoncraft/benchmarks/` (no copyrighted assets without permission).
 - Additional worked examples in `examples/`.
+
+## Community
+- Follow our [Code of Conduct](./CODE_OF_CONDUCT.md).
+- Report security issues privately — see [SECURITY.md](./SECURITY.md).
+- Release history lives in [CHANGELOG.md](./CHANGELOG.md).

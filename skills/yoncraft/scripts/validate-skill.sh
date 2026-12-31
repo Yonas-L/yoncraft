@@ -19,9 +19,16 @@ check_file() {
 for f in \
   "README.md" \
   "CONTRIBUTING.md" \
+  "CODE_OF_CONDUCT.md" \
+  "SECURITY.md" \
+  "CHANGELOG.md" \
   "LICENSE" \
   "install.sh" \
   ".github/workflows/validate.yml" \
+  ".github/PULL_REQUEST_TEMPLATE.md" \
+  ".github/ISSUE_TEMPLATE/bug_report.yml" \
+  ".github/ISSUE_TEMPLATE/stack_skill.yml" \
+  ".github/ISSUE_TEMPLATE/config.yml" \
   "adapters/AGENTS.md" \
   "adapters/CLAUDE.md" \
   "adapters/GEMINI.md" \

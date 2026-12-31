@@ -1,0 +1,39 @@
+name: Suggest or Add a Stack Skill
+description: Propose a verified framework/tool skill entry for skills.yaml.
+title: "[Stack Skill]: "
+labels: ["enhancement", "skills"]
+body:
+  - type: input
+    id: stack
+    attributes:
+      label: Stack / Ecosystem
+      placeholder: "e.g., Django, FastAPI, Go, Rust/Axum, Flutter, Rails"
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Exact Verified Source Repository URL
+      description: Do NOT link registry search results. Exact GitHub repo only.
+      placeholder: "https://github.com/org/repo"
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Reviewed Commit SHA (recommended)
+      placeholder: "40-character SHA or release tag"
+  - type: textarea
+    id: owns
+    attributes:
+      label: What does this skill own?
+      description: Which idioms, generators, or testing conventions does it handle?
+    validations:
+      required: true
+  - type: textarea
+    id: fallback
+    attributes:
+      label: Fallback if not installed
+      placeholder: "How should yoncraft proceed if a user skips this skill?"
+    validations:
+      required: true

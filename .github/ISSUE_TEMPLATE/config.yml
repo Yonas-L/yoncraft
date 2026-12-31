@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ideas & Workflows (Discussions)
+    url: https://github.com/Yonas-L/yoncraft/discussions
+    about: Share your YoncraftGuide examples, UI benchmarks, or workflow ideas.
+  - name: Security Vulnerability
+    url: https://github.com/Yonas-L/yoncraft/security/advisories/new
+    about: Report security issues or malicious skills privately.

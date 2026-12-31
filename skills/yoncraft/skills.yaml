@@ -2,15 +2,35 @@
 #
 # SECURITY POLICY (NON-NEGOTIABLE):
 # - Never auto-install arbitrary skills returned by web/registry search.
-# - Only install from exact verified source repositories with a pinned, reviewed commit SHA.
+# - Only install from exact verified source repositories with a reviewed, pinned commit SHA.
 # - Always ask explicit user approval before installing anything.
-# - Optional skills never become a core dependency; use an available fallback when listed.
+# - ONE OWNER PER SLOT: never stack competing orchestrators or multiple UI builders on the same screen.
+# - Every entry has a graceful fallback so yoncraft works even with zero 3rd-party skills installed.
 
 policy:
   allow_search_auto_install: false
   require_pinned_commit: true
   require_user_approval: true
   check_existing_first: true
+  one_owner_per_slot: true
+
+# Explicit exclusions to prevent two bosses or duplicated context/memory.
+conflicts_and_exclusions:
+  - id: superpowers
+    source: "https://github.com/obra/superpowers"
+    reason: "Competing full lifecycle/planning orchestrator — do NOT activate alongside yoncraft."
+  - id: claude-mem
+    source: "https://github.com/thedotmack/claude-mem"
+    reason: "Claude-Code-specific memory daemon — duplicates YoncraftGuide.md + domain progress.md."
+  - id: hyperframes
+    source: "https://github.com/heygen-com/hyperframes"
+    reason: "Video/motion niche only — keep out of core software projects unless building video."
+  - id: hallmark
+    source: "https://github.com/Nutlope/hallmark"
+    reason: "Optional third-party tool — only add per-project if explicitly needed and reviewed."
+  - id: ponytail
+    source: "https://github.com/DietrichGebert/ponytail"
+    reason: "Optional third-party tool — only add per-project if explicitly needed and reviewed."
 
 tiers:
   # Host-specific or optional token helpers — NEVER mandatory across all agents.
@@ -27,13 +47,14 @@ tiers:
       note: "Optional terse-output mode (~8.5% fewer output tokens in JetBrains test with forced mode, no measurable quality drop)."
       fallback: "Keep responses minimal via yoncraft-voice and terse .md templates."
 
-  # Core job picks — checked during Stage 00 (bootstrap).
+  # Core job picks — checked during Stage 00 (bootstrap). One primary owner per job.
   by_job:
     discovery_and_existing_repos:
       optional:
         - id: grill-me
+          source: "https://github.com/mattpocock/skills"
           required: false
-          note: "Use only for a deeper interview or an important unresolved choice in Stages 01–03; otherwise use Yoncraft's concise question batches."
+          note: "Optional structured interview skill for deep unresolved choices during Stages 01–03."
           fallback: "Use yoncraft Stage 01–03 question batches directly."
         - id: grill-with-docs
           required: false
@@ -43,6 +64,7 @@ tiers:
           note: "Useful in Stage 00 on existing codebases to detect local conventions before planning."
           fallback: "Inspect top-level manifests and existing rule files manually."
         - id: find-skills
+          source: "https://github.com/vercel-labs/skills"
           required: false
           note: "Discovery helper ONLY. Never auto-install what search returns; verify repo + pin commit SHA first."
 
@@ -85,26 +107,30 @@ tiers:
           note: "Plain Mermaid inside .md files; rendered to SVG via mmdc or browser during PDF export. Never use ASCII arrows in final docs."
       optional:
         - id: archify
+          source: "https://github.com/tt-a1i/archify"
           required: false
-          note: "Optional enhanced architecture diagram generator."
+          note: "Optional enhanced architecture diagram generator (Stage 02–04)."
 
     frontend:
+      rule: "Pick ONE primary UI build skill per screen (never stack impeccable + ui-ux-pro-max together)."
       preferred:
         - id: impeccable
+          source: "https://github.com/pbakaus/impeccable"
           required: false
           recommended_default: true
           note: "Default UI/design craft skill. Independent benchmarks conflict between impeccable and ui-ux-pro-max; test both on one real screen if unsure."
           fallback: "Enforce rules/yoclinup.md + benchmarks/ directly."
       optional:
+        - id: ui-ux-pro-max
+          source: "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+          required: false
+          note: "Alternate design-system, palette, font-pairing, and UX guideline skill."
         - id: awwwards
           required: false
           note: "High-craft showcase, landing page, brand launch, and portfolio builds (pair with yoclinup.md restraint)."
         - id: design-taste-frontend
           required: false
           note: "Anti-slop company/product/SaaS frontend system and browser finish gate."
-        - id: ui-ux-pro-max
-          required: false
-          note: "Strong alternate design-system, palette, font-pairing, and UX guideline skill."
         - id: frontend-design
           required: false
           note: "Optional distinctive visual direction helper."
@@ -122,6 +148,10 @@ tiers:
           note: "Browser automation for live UI/responsive/interaction verification."
           fallback: "Playwright CLI script or manual screenshot audit checklist."
       optional:
+        - id: unslop
+          source: "https://github.com/heydamir/unslop"
+          required: false
+          note: "Optional post-build UI slop review pass (use for review, not alongside primary build skill)."
         - id: jury
           required: false
           note: "Evidence-based site review/scoring (screenshots on desktop + phone + reduced motion, LCP, CLS, axe, focus, hover)."
@@ -129,8 +159,19 @@ tiers:
           required: false
           note: "Optional automated UI/accessibility guideline audit."
 
+    testing_and_security:
+      optional:
+        - id: tdd
+          source: "https://github.com/mattpocock/skills"
+          required: false
+          note: "Use in Stage 05 when the chosen SDLC is test-driven development."
+        - id: security-audit
+          source: "https://github.com/cloudflare/security-audit-skill"
+          required: false
+          note: "Optional deep security audit in Stage 05 alongside rules/security.md."
+
   # Stack skills — discovered & activated in Stage 04 / 05 ONLY when that stack is chosen.
-  # Add exact verified source repo + pinned commit SHA before enabling any scripted install.
+  # Add exact verified source repo + reviewed commit SHA before enabling any scripted install.
   stack_examples:
     - stack: laravel
       skills:

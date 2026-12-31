@@ -4,12 +4,12 @@
 The user must never have to ask to "remove AI slop" — these rules are always active.
 
 ## 1. Orchestrate Existing UI Skills First
-Pick the matching installed UI skill(s) from `skills.yaml`:
+Pick **ONE primary UI build skill** per screen from `skills.yaml` (never stack two builders at once):
 - **Default craft & polish:** `impeccable` (or `ui-ux-pro-max` as alternate for palettes, fonts, and UX rules)
 - **Anti-slop company/product/SaaS UI:** `design-taste-frontend`
 - **Award-caliber landing/brand/portfolio showcase:** `awwwards`
 - **Component library / Tailwind:** `shadcn`, `tailwindcss-development`
-- **Evidence-based visual QA / scoring:** `jury`, `agent-browser`, `web-design-guidelines`
+- **Post-build visual QA / slop review (optional):** `unslop`, `jury`, `agent-browser`, `web-design-guidelines`
 - **Precedence:** Even when delegating visual craft to another skill, **every hard ban below still wins**. (When using `awwwards`, keep motion purposeful and restrained — no gratuitous pulsing badges or heavy gimmicks on utility apps.)
 
 ## 2. Visual Benchmark Reference (Token-Safe!)

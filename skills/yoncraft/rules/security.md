@@ -1,7 +1,7 @@
 # security.md — Application, Framework & Infrastructure Security
 
 Mandatory baseline before shipping any endpoint, auth flow, or deployment pipeline.
-Always layer the active framework's official security guide on top (e.g., Laravel/Django/OWASP).
+Always layer the active framework's official security guide on top (e.g., Laravel/Django/OWASP). Optional: run `security-audit` (`cloudflare/security-audit-skill`) in Stage 05 if installed.
 
 ## 1. Input, Injection & Browser Protections
 - **SQL Injection:** Parameterized queries / ORM bindings ONLY. Zero raw string-concatenated SQL. Allowlist dynamic `ORDER BY` / filter columns.

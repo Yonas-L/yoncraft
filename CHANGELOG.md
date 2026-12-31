@@ -4,6 +4,15 @@ All notable changes to `yoncraft` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-31
+
+### Added
+- Zero-dependency `npx` / `npm` interactive installer (`bin/yoncraft.mjs` + `package.json`): choose agent targets, optional `yoncraft-voice` chat persona, `copy` vs. `symlink` mode (auto-defaults to `copy` for `npx` cache safety), and idempotent global adapter blocks (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`).
+- Full non-interactive flags (`--target`, `--no-voice`, `--mode`, `--adapters`, `--force`, `--dry-run`, `--yes`).
+
+### Changed
+- Tightened `skills/yoncraft/SKILL.md` routing and wording so scoped changes in existing projects follow existing guidance directly without restarting completed planning stages.
+
 ## [1.0.0] - 2026-12-31
 
 ### Added

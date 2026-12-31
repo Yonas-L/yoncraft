@@ -20,6 +20,8 @@ jobs:
         run: pip install pyyaml
       - name: Run yoncraft validator
         run: ./skills/yoncraft/scripts/validate-skill.sh
+      - name: Smoke-test interactive CLI (dry-run)
+        run: node bin/yoncraft.mjs --target all --no-voice --adapters --dry-run --yes
       - name: Smoke-test export-pdf.mjs (HTML mode)
         run: |
           node skills/yoncraft/scripts/export-pdf.mjs \

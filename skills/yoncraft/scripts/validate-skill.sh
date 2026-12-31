@@ -18,6 +18,8 @@ check_file() {
 
 for f in \
   "README.md" \
+  "package.json" \
+  "bin/yoncraft.mjs" \
   "CONTRIBUTING.md" \
   "CODE_OF_CONDUCT.md" \
   "SECURITY.md" \
@@ -73,14 +75,18 @@ for shfile in \
 done
 echo "[OK]   bash syntax checks passed"
 
-# Node syntax check (if node is available)
+# Node syntax checks (if node is available)
 if command -v node >/dev/null 2>&1; then
-  if node --check "$ROOT/skills/yoncraft/scripts/export-pdf.mjs"; then
-    echo "[OK]   export-pdf.mjs syntax check passed"
-  else
-    echo "[FAIL] node syntax error in export-pdf.mjs"
-    FAIL=1
-  fi
+  for jsfile in \
+    "bin/yoncraft.mjs" \
+    "skills/yoncraft/scripts/export-pdf.mjs"; do
+    if node --check "$ROOT/$jsfile"; then
+      echo "[OK]   $jsfile syntax check passed"
+    else
+      echo "[FAIL] node syntax error in $jsfile"
+      FAIL=1
+    fi
+  done
 fi
 
 # Ensure core SKILL.md stays lean for token hygiene (<= 150 lines)

@@ -1,0 +1,46 @@
+{
+  "name": "yoncraft",
+  "version": "1.1.0",
+  "description": "Cross-agent engineering workflow that orchestrates AI skills with gated decisions, anti-slop UI rules, and low-token memory.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Yonas-L",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yonas-L/yoncraft.git"
+  },
+  "homepage": "https://github.com/Yonas-L/yoncraft#readme",
+  "bugs": {
+    "url": "https://github.com/Yonas-L/yoncraft/issues"
+  },
+  "keywords": [
+    "ai-agents",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "antigravity",
+    "software-engineering",
+    "anti-slop",
+    "developer-tools"
+  ],
+  "bin": {
+    "yoncraft": "./bin/yoncraft.mjs"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "adapters/",
+    "install.sh",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "validate": "./skills/yoncraft/scripts/validate-skill.sh",
+    "check": "./skills/yoncraft/scripts/check-skills.sh",
+    "prepublishOnly": "./skills/yoncraft/scripts/validate-skill.sh"
+  }
+}

@@ -1,70 +1,50 @@
 ---
 name: yoncraft
 description: >-
-  Gated, token-lean software engineering operating system that orchestrates existing skills
-  from idea discovery through feasibility, architecture, locked blueprint (.md + .pdf),
-  hierarchical SKILL.md/progress.md scaffolding, strict build order, anti-slop frontend
-  (yoclinup.md), dynamic user-story backend, real scenario testing, scalability, and security.
+  Guide new software projects and substantial redesigns through discovery, feasibility,
+  architecture, and staged implementation. Resume projects that use YoncraftGuide.md.
+  For a scoped change in an existing project, follow its current plan without restarting
+  completed stages.
 ---
 
-# yoncraft — Engineering Orchestrator
+# yoncraft — Software Project Workflow
 
-**Principle:** The problem is beyond prompts — it is guidance and decisions. Orchestrate existing best-in-class skills. Never dump whole repos into context. Never write app code before decisions are locked.
+Use this workflow for new projects, substantial redesigns, and projects already tracking work with `YoncraftGuide.md`. Keep the user's requested scope; a small fix does not need the full planning cycle.
 
-## 1. Resume & Token Rule (Run First, Every Session)
-1. Check if `YoncraftGuide.md` exists in the project root.
-   - **Exists:** Read `YoncraftGuide.md` (status header + active stage) and ONLY the relevant folder's `progress.md`. Do NOT re-analyze the entire codebase.
-   - **Missing:** Start at Stage `00` (`stages/00-bootstrap.md`).
-2. Load **only** the single active stage file and the domain rule file(s) needed for the current task. Never preload all stages or rules at once.
-3. Prefer deterministic tools/scripts and narrow symbol/path searches over full-file reads.
+## Start or resume
 
-## 2. Dual-Artifact Contract
-- **`.md` files = for AI agents:** terse tables, exact paths, checklists, hard gates, zero prose fluff.
-- **`.pdf` files = for the human:** editorial HTML -> A4 PDF (`templates/pdf-template.html`) with rendered Mermaid SVG diagrams, open white layout, zero border-on-border boxes, zero emojis, zero AI slop.
+- **Guide exists:** Read its status and active stage. During implementation, read the active domain's `SKILL.md` and `progress.md` if present; inspect more of the repository only when the task requires it.
+- **Guide is missing:** For a new project or major redesign, begin with `stages/00-bootstrap.md`. For a scoped task in an existing project, inspect only relevant project guidance and files, then do the task directly.
+- Read one stage file when entering that stage. Do not preload stages or rules.
+- Stop at the decision gates in each stage and wait for the user's input before advancing.
 
-## 3. Lifecycle Stages & Hard Gates
+## Lifecycle
 
-Load the active file from `stages/` ONLY when entering that stage:
+| Stage | File | Outcome |
+| --- | --- | --- |
+| 00 Bootstrap | `stages/00-bootstrap.md` | Map repo guidance, check skills, identify available PDF tooling |
+| 01 Discovery | `stages/01-why-we-are-here.md` | Record the problem and alternatives in `YoncraftGuide.md`; deliver a discovery PDF |
+| 02 Feasibility | `stages/02-feasibility.md` | Assess cost, risks, gaps, and diagrams |
+| 03 Architecture | `stages/03-architecture.md` | Compare three options and get the user's choice |
+| 04 Blueprint | `stages/04-final-blueprint.md` | Lock decisions and deliver the `.md` guide plus PDF |
+| 05 Scaffold and run | `stages/05-scaffold-and-run.md` | Create only needed domain guidance, then build in the defined order |
 
-| Stage | File | Exit Gate (Do NOT advance without it) |
-| :--- | :--- | :--- |
-| `00` Bootstrap | `stages/00-bootstrap.md` | Existing repo rules mapped; `skills.yaml` checked; user approves any install |
-| `01` Why We Are Here | `stages/01-why-we-are-here.md` | Discovery Q&A + competitor scan done; initial `YoncraftGuide.md` + PDF delivered; user answered |
-| `02` Feasibility | `stages/02-feasibility.md` | Infra/budget/OSS/expansion Q&A done; gaps & overhead audited; Mermaid diagrams rendered; user reviewed |
-| `03` Architecture | `stages/03-architecture.md` | Top 3 architectures written in `YoncraftGuide.md`; user chose one |
-| `04` Final Blueprint | `stages/04-final-blueprint.md` | All decisions locked (stack, DB, repo, branch protection, CI/CD, deploy) in final `.md` + `.pdf`; user confirmed zero AI slop |
-| `05` Scaffold & Run | `stages/05-scaffold-and-run.md` | Hierarchical `SKILL.md` + `progress.md` created; strict build order enforced |
+Each stage's file defines its actions and exit gate. Do not skip an unanswered user decision.
 
-## 4. Strict Build Order (Stage 05)
-Never skip ahead to frontend UI before foundations are confirmed:
-1. Hosting & environments (`dev` -> `staging` -> `prod`)
-2. GitHub repo / org setup, branch protection, CI/CD
-3. Database design & ERD (iterate until confirmed)
-4. Backend core & services (driven by dynamic `user-stories.md` + test cases)
-5. API structuring & contract docs
-6. Frontend (`rules/yoclinup.md` mandatory), SEO, admin panel (if required), extras
+## Load rules only when relevant
 
-## 5. Domain Rules (Load On Demand)
+| Work | Read |
+| --- | --- |
+| UI, frontend, styling, or landing page | `rules/yoclinup.md` and `benchmarks/README.md` |
+| Code structure or refactoring | `rules/engineering.md` |
+| Backend, API, or test scenarios | `rules/backend-and-qa.md` |
+| Architecture, query load, or scaling | `rules/performance.md` |
+| Auth, inputs, infrastructure, or deployment | `rules/security.md` |
 
-| Trigger | Load |
-| :--- | :--- |
-| Any UI / frontend / styling / landing page | `rules/yoclinup.md` + `benchmarks/README.md` |
-| Writing or refactoring code | `rules/engineering.md` |
-| Backend services, APIs, user stories, tests | `rules/backend-and-qa.md` |
-| Architecture, queries, caching, traffic > threshold | `rules/performance.md` |
-| Auth, inputs, APIs, headers, infra, deployment | `rules/security.md` |
+## Working rules
 
-## 6. External Skill Precedence & Supply-Chain Gate
-- **Registry:** See `skills.yaml` for required, optional, host-only, and stack skills.
-- **Security:** NEVER auto-install skills discovered via search results. Only install from exact reviewed source repos (pinned commit SHA) after explicit user approval. Always use the listed fallback if declined.
-- **Precedence:** Stack skills (e.g., Laravel Boost, `vercel-react-best-practices`) own framework idioms, CLI generators, and test runners. **yoncraft** owns lifecycle gates, `YoncraftGuide.md`, `progress.md`, `yoclinup.md`, SRP/modularity, performance, and security. If a stack skill conflicts with a locked decision, stop and ask the user.
-
-## 7. Single vs. Multi-Agent Execution
-- **Single agent (default):** Sequential dependent work, small edits (<= 3 files), stage Q&A, tightly coupled migrations.
-- **Multi-agent / subagents:** Independent parallel work (e.g., competitor research + repo audit, isolated frontend/backend modules after API contract lock, bulk visual QA / screenshot audits to avoid polluting main context). Keep subagent outputs concise and text-only.
-
-## 8. Continuous Sync
-After completing any meaningful task:
-1. Update the nearest folder's `progress.md` checklist.
-2. Update `YoncraftGuide.md` if any decision, user story, dependency, or discovered framework skill changed.
-3. Never claim "done" or "fixed" without executing the relevant test/build/check and reporting exact evidence.
+- Treat `YoncraftGuide.md` as the project decision record and domain `progress.md` as execution status. Keep both concise and current when decisions or tracked work change.
+- Do not start implementation that depends on unresolved blueprint decisions. Stage 05 defines the build order.
+- Framework skills own framework-specific idioms and tooling. Yoncraft owns lifecycle gates, project records, and its domain rules. If they conflict with a user-approved decision, surface the conflict before changing the decision.
+- Never install an external skill from search results. Check `skills.yaml`; use an exact reviewed source and pinned commit, get explicit user approval, or use the listed fallback.
+- Report only verification actually performed. Record the command or scenario and its result when updating progress.

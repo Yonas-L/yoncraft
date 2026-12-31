@@ -9,6 +9,8 @@ Tired of burning tokens while your agent re-reads the entire repo every chat, sk
 
 It is an open-source engineering workflow that teaches **Antigravity, Claude Code, Codex, and Gemini CLI** to think and build like a real software engineer — asking the right questions first, making real architecture decisions, orchestrating the best existing skills, tracking progress cleanly, and refusing to ship AI slop.
 
+Use the full lifecycle for a new project or substantial redesign. For a scoped change in an existing project, resume from its guide and active progress instead of restarting completed planning stages.
+
 ---
 
 ## What's Inside (Two Skills)
@@ -45,8 +47,24 @@ No jumping to frontend before foundations are locked:
 
 ## Quick Install
 
-Clone once, then link or copy into the agent(s) you use:
+### Interactive (recommended — zero clone needed)
+```bash
+npx github:Yonas-L/yoncraft
+```
+*(Prompts you for: which agent(s) to install for, whether to include `yoncraft-voice`, `copy` vs. `symlink`, and whether to persist pointers in global `AGENTS.md` / `CLAUDE.md` / `GEMINI.md`.)*
 
+Once published to npm, the same command works as:
+```bash
+npx yoncraft
+```
+
+Non-interactive flags (for scripts / power users):
+```bash
+npx github:Yonas-L/yoncraft --target antigravity,claude --no-voice --adapters --yes
+npx github:Yonas-L/yoncraft --dry-run --target all
+```
+
+### From a local git clone (best for contributors / symlink mode)
 ```bash
 git clone https://github.com/Yonas-L/yoncraft.git
 cd yoncraft
@@ -61,7 +79,7 @@ To install only the engineering skill (without `yoncraft-voice`):
 ./install.sh --target claude --mode copy --no-voice
 ```
 
-To persist **`yoncraft-voice`** and the **`yoncraft`** pointer on new chats, copy the matching adapter from `adapters/` into your project or global agent instructions:
+To persist **`yoncraft-voice`** and the **`yoncraft`** pointer on new chats, either choose **yes** in the interactive installer (`--adapters`) or copy the matching adapter from `adapters/` into your project or global agent instructions:
 
 - `adapters/AGENTS.md` -> Codex / Antigravity / generic agents
 - `adapters/CLAUDE.md` -> Claude Code

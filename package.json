@@ -25,7 +25,7 @@
     "developer-tools"
   ],
   "bin": {
-    "yoncraft": "./bin/yoncraft.mjs"
+    "yoncraft": "bin/yoncraft.mjs"
   },
   "files": [
     "bin/",

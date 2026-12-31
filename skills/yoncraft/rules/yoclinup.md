@@ -13,8 +13,8 @@ Pick the matching installed UI skill(s) from `skills.yaml`:
 - **Precedence:** Even when delegating visual craft to another skill, **every hard ban below still wins**. (When using `awwwards`, keep motion purposeful and restrained — no gratuitous pulsing badges or heavy gimmicks on utility apps.)
 
 ## 2. Visual Benchmark Reference (Token-Safe!)
-- Before designing the first screen of a feature, inspect `benchmarks/README.md` and check `benchmarks/do/` (good) vs. `benchmarks/dont/` (AI slop).
-- **Token hygiene rule:** Load at most **1–2 relevant image pairs** directly in a fresh/small session. In long sessions or for multi-screen audits, delegate screenshot inspection to a subagent returning **text-only** pass/fail notes.
+- Before designing the first screen of a feature, read `benchmarks/README.md` and visually inspect sample images from `benchmarks/do/` (good) and `benchmarks/dont/` (AI slop) — **inspect the pixels directly, regardless of filename**.
+- **Token hygiene rule:** Never load all benchmark images into the main session. Open at most **1–2 images per folder** directly in a fresh/small session; in long sessions or full-library reviews, delegate screenshot inspection to a read-only subagent returning **text-only** pass/fail notes.
 
 ## 3. Hard Anti-Slop Bans (Zero Exceptions)
 - **Color cap:** Max **2–3 colors + their neutral/tint variants** (e.g., 1 neutral scale + 1 primary + 1 optional accent). No rainbow gradients, no neon purple/cyan default SaaS palettes.

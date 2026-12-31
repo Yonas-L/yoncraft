@@ -49,19 +49,19 @@ No jumping to frontend before foundations are locked:
 
 ### Interactive (recommended — zero clone needed)
 ```bash
-npx github:Yonas-L/yoncraft
+npx yoncraft
 ```
 *(Prompts you for: which agent(s) to install for, whether to include `yoncraft-voice`, `copy` vs. `symlink`, and whether to persist pointers in global `AGENTS.md` / `CLAUDE.md` / `GEMINI.md`.)*
 
-Once published to npm, the same command works as:
+You can also run it directly from GitHub:
 ```bash
-npx yoncraft
+npx github:Yonas-L/yoncraft
 ```
 
 Non-interactive flags (for scripts / power users):
 ```bash
-npx github:Yonas-L/yoncraft --target antigravity,claude --no-voice --adapters --yes
-npx github:Yonas-L/yoncraft --dry-run --target all
+npx yoncraft --target antigravity,claude --no-voice --adapters --yes
+npx yoncraft --dry-run --target all
 ```
 
 ### From a local git clone (best for contributors / symlink mode)

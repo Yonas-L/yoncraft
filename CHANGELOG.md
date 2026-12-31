@@ -4,6 +4,14 @@ All notable changes to `yoncraft` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-31
+
+### Changed
+- Rewrote `README.md` with a personal explanation of why `yoncraft` exists, how staged context saves tokens, and how optional skill influences (`grill-me`, `awwwards`, `jury`) fit without bundling third-party instructions.
+- Added platform-specific install commands for macOS/Linux (`npx yoncraft`), Windows PowerShell (`npx.cmd yoncraft`), Windows CMD (`npx yoncraft`), and local Windows clones (`node .\bin\yoncraft.mjs`).
+- Clarified optional skill routing across `SKILL.md`, `skills.yaml`, `01-why-we-are-here.md`, and `03-architecture.md` (reserving `grill-me` for deeper interviews / unresolved choices).
+- Normalized `package.json` `bin` path (`bin/yoncraft.mjs`) via `npm pkg fix`.
+
 ## [1.1.0] - 2026-12-31
 
 ### Added

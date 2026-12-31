@@ -1,6 +1,10 @@
-# yoncraft
+<h1 align="center">yoncraft</h1>
 
-**AI can do a lot. The hard part is giving it the right guidance and decisions.**
+<p align="center"><strong>AI can do a lot. The hard part is giving it the right guidance and decisions.</strong></p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Yonas-L/yoncraft/main/assets/cli-preview.png" alt="yoncraft interactive CLI setup showing the YONCRAFT wordmark and agent target selector" width="640" />
+</p>
 
 I built Yoncraft because I was tired of seeing coding agents jump into implementation before the problem was clear, lose important decisions between chats, and reread the same project every session. Better prompts alone did not fix that. I wanted a workflow that helps an agent understand what it is building, keep the decisions easy to find, and pick up where it left off.
 
@@ -87,10 +91,6 @@ The package is published as [`yoncraft` on npm](https://www.npmjs.com/package/yo
 The installer asks which agents to set up, whether to include `yoncraft-voice`, and whether to add persistent pointers to your agent instructions. On Windows, use `npx.cmd` in PowerShell if script execution policy blocks `npx`.
 
 The interactive setup uses a colored **YONCRAFT** wordmark and short numbered steps. It respects `NO_COLOR` and disables color when output is piped. Use `npx yoncraft --help` for flags or `npx yoncraft --version` to check the installed release.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Yonas-L/yoncraft/main/assets/cli-preview.png" alt="yoncraft interactive CLI setup showing the YONCRAFT wordmark and agent target selector" width="640" />
-</p>
 
 The CI workflow is configured to smoke-test copy installs and adapter updates on Windows, macOS, and Linux with Node 22 and 26.
 

@@ -2,9 +2,12 @@
 
 **AI can do much more. The problem is beyond prompts — it is guidance and decisions.**
 
-`yoncraft` is an open-source, cross-agent software engineering operating system for **Antigravity, Claude Code, Codex, and Gemini CLI**.
+Tired of AI agents jumping straight into code before understanding what you're even building?
+Tired of burning tokens while your agent re-reads the entire repo every chat, skips tests, ignores security, and hands you the same glowing purple card-on-card "System Live" UI?
 
-It does not try to replace your framework skills or stuff a 2,000-line prompt into every chat. Instead, it **orchestrates existing skills** under one disciplined lifecycle — removing AI slop, bad architecture, skipped tests, and wasted tokens through **hard decision gates** and **hierarchical project memory**.
+**`yoncraft` fixes that.**
+
+It is an open-source engineering workflow that teaches **Antigravity, Claude Code, Codex, and Gemini CLI** to think and build like a real software engineer — asking the right questions first, making real architecture decisions, orchestrating the best existing skills, tracking progress cleanly, and refusing to ship AI slop.
 
 ---
 

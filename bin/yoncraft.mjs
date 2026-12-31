@@ -43,12 +43,23 @@ function paint(text, code) {
 }
 
 function printBrand(label) {
+  const art = [
+    "██╗   ██╗ ██████╗ ███╗   ██╗ ██████╗██████╗  █████╗ ███████╗████████╗",
+    "╚██╗ ██╔╝██╔═══██╗████╗  ██║██╔════╝██╔══██╗██╔══██╗██╔════╝╚══██╔══╝",
+    " ╚████╔╝ ██║   ██║██╔██╗ ██║██║     ██████╔╝███████║█████╗     ██║   ",
+    "  ╚██╔╝  ██║   ██║██║╚██╗██║██║     ██╔══██╗██╔══██║██╔══╝     ██║   ",
+    "   ██║   ╚██████╔╝██║ ╚████║╚██████╗██║  ██║██║  ██║██║        ██║   ",
+    "   ╚═╝    ╚═════╝ ╚═╝  ╚═══╝ ╚═════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝        ╚═╝   ",
+  ];
+  const lineColors = ["1;96", "1;96", "1;36", "1;95", "1;95", "2;95"];
   const wordmark = [..."YONCRAFT"]
     .map((letter, index) => paint(letter, index % 2 === 0 ? "1;96" : "1;95"))
     .join(paint(" ", "2"));
-  console.log(`\n  ${wordmark}`);
-  console.log(`  ${paint("ENGINEERING WORKFLOW", "2")}  ${paint("//", "2")}  ${paint(label, "1;97")}`);
-  console.log(`  ${paint("----------------------------------------", "2")}\n`);
+
+  console.log("");
+  art.forEach((line, idx) => console.log(`  ${paint(line, lineColors[idx])}`));
+  console.log(`  ${wordmark}  ${paint("//", "2")}  ${paint("ENGINEERING WORKFLOW", "2")}  ${paint("//", "2")}  ${paint(label, "1;97")}`);
+  console.log(`  ${paint("---------------------------------------------------------------------", "2")}\n`);
 }
 
 function printStep(step, total, label) {

@@ -107,7 +107,33 @@ try {
   assert.equal(rejectedUpdate.status, 1);
   assert.equal(fs.readFileSync(malformedAdapter, "utf8"), preservedContent);
 
-  console.log("CLI flags, copy installation, and safe adapter update smoke check passed.");
+  // Gate check + git pre-commit hook tests
+  const sampleDir = path.join(repoRoot, "examples", "sample-project");
+  const sampleCheck = runCli(["check", "--dir", sampleDir]);
+  assert.equal(sampleCheck.status, 0, sampleCheck.stderr || sampleCheck.stdout);
+
+  const badProject = path.join(tempHome, "bad-project");
+  fs.mkdirSync(path.join(badProject, "src"), { recursive: true });
+  fs.writeFileSync(path.join(badProject, "src", "index.js"), "console.log(1);\n");
+  const failCheck = runCli(["check", "--dir", badProject]);
+  assert.equal(failCheck.status, 1, "App code without YoncraftGuide.md should fail check");
+
+  const hookProject = path.join(tempHome, "hook-project");
+  fs.mkdirSync(path.join(hookProject, ".git", "hooks"), { recursive: true });
+  const preCommit = path.join(hookProject, ".git", "hooks", "pre-commit");
+  fs.writeFileSync(preCommit, "#!/usr/bin/env sh\necho existing-hook\n", { mode: 0o755 });
+  const addHook = runCli(["hook", "--dir", hookProject, "--strict"]);
+  assert.equal(addHook.status, 0, addHook.stderr || addHook.stdout);
+  const hookBody = fs.readFileSync(preCommit, "utf8");
+  assert.ok(hookBody.includes("existing-hook"), "Existing pre-commit hook should be preserved");
+  assert.ok(hookBody.includes("yoncraft check --strict"), "yoncraft check --strict should be added");
+  const rmHook = runCli(["hook", "--dir", hookProject, "--remove"]);
+  assert.equal(rmHook.status, 0, rmHook.stderr || rmHook.stdout);
+  const afterRm = fs.readFileSync(preCommit, "utf8");
+  assert.ok(afterRm.includes("existing-hook"));
+  assert.ok(!afterRm.includes("yoncraft-hook:start"));
+
+  console.log("CLI flags, copy installation, adapter recovery, and gate check/hook passed.");
 } finally {
   fs.rmSync(tempHome, { recursive: true, force: true });
 }

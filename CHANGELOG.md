@@ -4,6 +4,13 @@ All notable changes to `yoncraft` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-31
+
+### Added
+- Deterministic gate checker (`yoncraft check [--dir <path>] [--strict]`) via `skills/yoncraft/scripts/gate-check.mjs`: verifies `YoncraftGuide.md` stage progression, unfilled placeholders, Mermaid diagrams, Stage 04 lock before app code, domain `progress.md`, and `backend/user-stories.md`.
+- Safe git pre-commit hook installer (`yoncraft hook [--strict] [--remove]`): appends/removes a fenced yoncraft check block without overwriting existing hooks.
+- Automated smoke tests for `yoncraft check` and `yoncraft hook` inside `smoke-install.mjs`.
+
 ## [2.0.1] - 2026-12-31
 
 ### Changed

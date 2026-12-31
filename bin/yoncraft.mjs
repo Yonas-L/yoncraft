@@ -26,6 +26,7 @@ import os from "node:os";
 import readline from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
 import { fileURLToPath } from "node:url";
+import { runGateCheck, installGitHook } from "../skills/yoncraft/scripts/gate-check.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -111,6 +112,12 @@ function printHelp() {
 
   npx github:Yonas-L/yoncraft
   npx yoncraft [options]
+  npx yoncraft check [--dir <path>] [--strict]
+  npx yoncraft hook [--dir <path>] [--strict] [--remove]
+
+Subcommands:
+  check                 Verify YoncraftGuide.md stage gates, Mermaid diagrams, and progress.md
+  hook                  Install (or --remove) a git pre-commit hook that runs yoncraft check
 
 Options:
   --target <list|all>   Comma-separated: antigravity,claude,codex,gemini (or all)
@@ -118,6 +125,9 @@ Options:
   --voice / --no-voice  Include or skip yoncraft-voice chat persona (default: include)
   --adapters            Append persistent yoncraft pointer to global AGENTS/CLAUDE/GEMINI files
   --no-adapters         Skip updating global instruction files
+  --dir <path>          Target project directory for check/hook (default: cwd)
+  --strict              Fail check on missing guide/progress/user-stories in existing repos
+  --remove              Remove the yoncraft block from .git/hooks/pre-commit
   --force               Replace existing yoncraft / yoncraft-voice folders
   --dry-run             Print what would happen without modifying files
   -y, --yes             Accept defaults without prompting
@@ -127,10 +137,14 @@ Options:
 
 function parseArgs(argv) {
   const opts = {
+    command: "install",
     targets: null,
     mode: null,
     includeVoice: null,
     adapters: null,
+    dir: null,
+    strict: false,
+    remove: false,
     force: false,
     dryRun: false,
     yes: false,
@@ -138,24 +152,36 @@ function parseArgs(argv) {
     help: false,
   };
 
-  for (let i = 0; i < argv.length; i++) {
+  let i = 0;
+  if (argv[0] && !argv[0].startsWith("-")) {
+    if (!["check", "hook", "install"].includes(argv[0])) {
+      throw new Error(`Unknown command "${argv[0]}" (run with --help)`);
+    }
+    opts.command = argv[0];
+    i = 1;
+  }
+
+  for (; i < argv.length; i++) {
     const a = argv[i];
     if (a === "-h" || a === "--help") opts.help = true;
     else if (a === "-v" || a === "--version") opts.version = true;
     else if (a === "-y" || a === "--yes") opts.yes = true;
     else if (a === "--force") opts.force = true;
+    else if (a === "--strict") opts.strict = true;
+    else if (a === "--remove") opts.remove = true;
     else if (a === "--dry-run") opts.dryRun = true;
     else if (a === "--voice") opts.includeVoice = true;
     else if (a === "--no-voice") opts.includeVoice = false;
     else if (a === "--adapters") opts.adapters = true;
     else if (a === "--no-adapters") opts.adapters = false;
-    else if (a === "--target" || a === "--mode") {
+    else if (a === "--target" || a === "--mode" || a === "--dir") {
       const value = argv[++i];
       if (!value || value.startsWith("-")) {
         throw new Error(`${a} requires a value (run with --help)`);
       }
       if (a === "--target") opts.targets = value.toLowerCase();
-      else opts.mode = value.toLowerCase();
+      else if (a === "--mode") opts.mode = value.toLowerCase();
+      else opts.dir = value;
     }
     else throw new Error(`Unknown flag: ${a} (run with --help)`);
   }
@@ -459,6 +485,29 @@ async function main() {
   if (opts.version) {
     const packageJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "package.json"), "utf8"));
     console.log(packageJson.version);
+    return;
+  }
+
+  if (opts.command === "check") {
+    printBrand("GATE CHECK");
+    const res = runGateCheck({ dir: opts.dir || process.cwd(), strict: opts.strict });
+    for (const p of res.passes) console.log(`  ${paint("[OK]", "1;32")}   ${p}`);
+    for (const w of res.warnings) console.log(`  ${paint("[WARN]", "1;93")} ${w}`);
+    for (const f of res.failures) console.log(`  ${paint("[FAIL]", "1;91")} ${f}`);
+    console.log("");
+    if (!res.ok) process.exit(1);
+    return;
+  }
+
+  if (opts.command === "hook") {
+    printBrand("GIT PRE-COMMIT HOOK");
+    const res = installGitHook({
+      dir: opts.dir || process.cwd(),
+      strict: opts.strict,
+      remove: opts.remove,
+      dryRun: opts.dryRun,
+    });
+    console.log(`  [${res.action}] ${res.hookPath}`);
     return;
   }
 

@@ -136,6 +136,18 @@ node skills/yoncraft/scripts/export-pdf.mjs examples/sample-project/YoncraftGuid
 
 The exporter uses headless Chrome or Chromium and has no npm dependencies. If `mmdc` is installed, Mermaid renders to inline SVG; `--mermaid-cdn` is another option when network access is available.
 
+## Enforce stage gates mechanically (`check` and `hook`)
+
+Markdown rules guide an agent, while `yoncraft check` verifies the artifacts deterministically:
+
+```bash
+npx yoncraft check            # verify YoncraftGuide.md, Mermaid diagrams, progress.md, user-stories.md
+npx yoncraft check --strict   # also fail if an existing repo has no YoncraftGuide.md
+npx yoncraft hook             # add pre-commit check (preserves existing hooks; --remove to uninstall)
+```
+
+If an agent tries to write and commit app code before `YoncraftGuide.md` is locked, or leaves unfilled placeholders or missing `progress.md` files, `yoncraft check` exits non-zero and blocks the commit when the hook is enabled.
+
 ## Skill safety
 
 The CLI installs Yoncraft and, if selected, `yoncraft-voice`; it does not auto-install third-party skills. The registry marks optional specialists and fallbacks. Before adding an external skill to a project, check its exact source, review and pin a commit, and get the user's approval. Search results alone are never an install source.

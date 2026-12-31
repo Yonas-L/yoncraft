@@ -1,6 +1,6 @@
 {
   "name": "yoncraft",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "Cross-agent engineering workflow that orchestrates AI skills with gated decisions, anti-slop UI rules, and low-token memory.",
   "type": "module",
   "license": "MIT",

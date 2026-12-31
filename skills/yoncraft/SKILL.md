@@ -49,3 +49,4 @@ Each stage's file defines its actions and exit gate. Do not skip an unanswered u
 - Framework skills own framework-specific idioms and tooling. Yoncraft owns lifecycle gates, project records, and its domain rules. If they conflict with a user-approved decision, surface the conflict before changing the decision.
 - Never install an external skill from search results. Check `skills.yaml`; use an exact reviewed source and pinned commit, get explicit user approval, or use the listed fallback.
 - Report only verification actually performed. Record the command or scenario and its result when updating progress.
+- Run `npx --no-install yoncraft check` (when available) before committing or advancing past Stage 04 to verify guide and progress gates mechanically.

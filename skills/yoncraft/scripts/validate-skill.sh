@@ -58,6 +58,7 @@ for f in \
   "skills/yoncraft/templates/pdf-template.html" \
   "skills/yoncraft/benchmarks/README.md" \
   "skills/yoncraft/scripts/check-skills.sh" \
+  "skills/yoncraft/scripts/gate-check.mjs" \
   "skills/yoncraft/scripts/smoke-install.mjs" \
   "skills/yoncraft/scripts/export-pdf.mjs" \
   "skills/yoncraft/scripts/validate-skill.sh"; do
@@ -80,6 +81,7 @@ echo "[OK]   bash syntax checks passed"
 if command -v node >/dev/null 2>&1; then
   for jsfile in \
     "bin/yoncraft.mjs" \
+    "skills/yoncraft/scripts/gate-check.mjs" \
     "skills/yoncraft/scripts/smoke-install.mjs" \
     "skills/yoncraft/scripts/export-pdf.mjs"; do
     if node --check "$ROOT/$jsfile"; then

@@ -47,6 +47,30 @@ flowchart LR
 
 For a new project, the build order is foundations first: hosting and environments, repo and CI/CD, database and ERD, backend stories and tests, API contracts, then frontend, SEO, and other approved scope.
 
+## Quick start with your agent
+
+Don't want to read the whole README or run setup commands yourself? Copy this prompt into Antigravity, Claude Code, Codex, or Gemini CLI and let your agent install and start Yoncraft with you:
+
+```text
+Install and start Yoncraft (https://github.com/Yonas-L/yoncraft, npm package `yoncraft`).
+
+1. Before changing anything, check Node.js >= 22 is installed, then ask me:
+   - which agent(s) to install for (Antigravity, Claude Code, Codex, Gemini CLI, or all)
+   - whether to include the optional `yoncraft-voice` chat persona
+   - whether to add persistent pointer blocks to my global AGENTS.md / CLAUDE.md / GEMINI.md
+   - whether to overwrite any existing `yoncraft` installation if found
+2. Run the matching `npx --yes yoncraft --target ... --mode copy --yes` command (use `npx.cmd` on Windows PowerShell) with the exact flags I approved — add `--no-voice` if I decline voice, `--adapters` if I approve global pointers, and `--force` only if I approve overwriting.
+3. Confirm it installed cleanly, then start this project using `yoncraft` at Stage 00 (ask if this is a new project or an existing repo — do not skip gates or jump straight to code).
+```
+
+Already installed? Paste this into a fresh chat in your project folder:
+
+```text
+Use yoncraft and yoncraft-voice. I'm starting a new project here — start at Stage 00.
+```
+
+*(For an existing repo, replace "a new project" with "an existing project".)*
+
 ## Install
 
 Install Node.js 22 or newer; use an active or maintenance LTS release for production. The npm installer is the recommended route on all three operating systems; it uses copy mode by default, so it does not depend on symlink permissions.

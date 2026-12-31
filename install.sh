@@ -65,12 +65,20 @@ apply_target() {
 }
 
 case "$TARGET" in
-  antigravity) apply_target "Antigravity" "$HOME/.agents/skills" ;;
+  antigravity)
+    apply_target "Antigravity" "$HOME/.agents/skills"
+    if [[ -d "$HOME/.gemini/config/skills" ]]; then
+      apply_target "Antigravity Config" "$HOME/.gemini/config/skills"
+    fi
+    ;;
   claude)      apply_target "Claude Code" "$HOME/.claude/skills" ;;
   codex)       apply_target "Codex" "$HOME/.codex/skills" ;;
   gemini)      apply_target "Gemini CLI" "$HOME/.gemini/skills" ;;
   all)
     apply_target "Antigravity" "$HOME/.agents/skills"
+    if [[ -d "$HOME/.gemini/config/skills" ]]; then
+      apply_target "Antigravity Config" "$HOME/.gemini/config/skills"
+    fi
     apply_target "Claude Code" "$HOME/.claude/skills"
     apply_target "Codex" "$HOME/.codex/skills"
     apply_target "Gemini CLI" "$HOME/.gemini/skills"
@@ -81,4 +89,5 @@ case "$TARGET" in
     ;;
 esac
 
-echo "Done. Optional: copy the matching file from adapters/ to persist yoncraft-voice across new chats."
+echo "Done."
+echo "To persist yoncraft-voice on every new chat, add the matching pointer from adapters/ into your global/project AGENTS.md, CLAUDE.md, or GEMINI.md."

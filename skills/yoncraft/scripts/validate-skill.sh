@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Lightweight validation for the yoncraft repository.
-# Checks YAML frontmatter on SKILL.md files, required stage/rule files, and line budgets.
+# Comprehensive validation for the yoncraft repository.
+# Checks: required files, YAML frontmatter, lean SKILL.md line budget, bash/node syntax,
+# internal markdown file references, README links, and skills.yaml parse (if PyYAML exists).
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 FAIL=0
@@ -17,11 +18,16 @@ check_file() {
 
 for f in \
   "README.md" \
+  "CONTRIBUTING.md" \
   "LICENSE" \
   "install.sh" \
+  ".github/workflows/validate.yml" \
   "adapters/AGENTS.md" \
   "adapters/CLAUDE.md" \
   "adapters/GEMINI.md" \
+  "examples/sample-project/YoncraftGuide.md" \
+  "examples/sample-project/backend/progress.md" \
+  "examples/sample-project/backend/user-stories.md" \
   "skills/yoncraft/SKILL.md" \
   "skills/yoncraft/skills.yaml" \
   "skills/yoncraft-voice/SKILL.md" \
@@ -41,28 +47,90 @@ for f in \
   "skills/yoncraft/templates/user-stories.template.md" \
   "skills/yoncraft/templates/domain-skill.template.md" \
   "skills/yoncraft/templates/pdf-template.html" \
-  "skills/yoncraft/benchmarks/README.md"; do
+  "skills/yoncraft/benchmarks/README.md" \
+  "skills/yoncraft/scripts/check-skills.sh" \
+  "skills/yoncraft/scripts/export-pdf.mjs" \
+  "skills/yoncraft/scripts/validate-skill.sh"; do
   check_file "$f"
 done
 
+# Shell syntax checks
+for shfile in \
+  "install.sh" \
+  "skills/yoncraft/scripts/check-skills.sh" \
+  "skills/yoncraft/scripts/validate-skill.sh"; do
+  if ! bash -n "$ROOT/$shfile"; then
+    echo "[FAIL] bash syntax error in $shfile"
+    FAIL=1
+  fi
+done
+echo "[OK]   bash syntax checks passed"
+
+# Node syntax check (if node is available)
+if command -v node >/dev/null 2>&1; then
+  if node --check "$ROOT/skills/yoncraft/scripts/export-pdf.mjs"; then
+    echo "[OK]   export-pdf.mjs syntax check passed"
+  else
+    echo "[FAIL] node syntax error in export-pdf.mjs"
+    FAIL=1
+  fi
+fi
+
 # Ensure core SKILL.md stays lean for token hygiene (<= 150 lines)
-CORE_LINES=$(wc -l < "$ROOT/skills/yoncraft/SKILL.md")
+CORE_LINES=$(wc -l < "$ROOT/skills/yoncraft/SKILL.md" | tr -d ' ')
 if [[ "$CORE_LINES" -gt 150 ]]; then
   echo "[WARN] skills/yoncraft/SKILL.md is $CORE_LINES lines (target <= 150 for token efficiency)"
 else
   echo "[OK]   skills/yoncraft/SKILL.md: $CORE_LINES lines"
 fi
 
-# Ensure SKILL.md files start with YAML frontmatter
-for sk in "skills/yoncraft/SKILL.md" "skills/yoncraft-voice/SKILL.md"; do
-  FIRST=$(head -n 1 "$ROOT/$sk")
-  if [[ "$FIRST" != "---" ]]; then
-    echo "[FAIL] $sk missing YAML frontmatter"
-    FAIL=1
-  else
-    echo "[OK]   $sk frontmatter present"
-  fi
-done
+# Frontmatter, internal links, README links, and optional YAML parse
+python3 - "$ROOT" <<'PY' || FAIL=1
+import re, sys, pathlib
+
+root = pathlib.Path(sys.argv[1])
+skill_root = root / "skills/yoncraft"
+errors = []
+
+for sk in ["skills/yoncraft/SKILL.md", "skills/yoncraft-voice/SKILL.md"]:
+    t = (root / sk).read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n", t, re.S)
+    if not m:
+        errors.append(f"{sk}: missing YAML frontmatter")
+        continue
+    if not re.search(r"^name:\s*\S+", m.group(1), re.M):
+        errors.append(f"{sk}: frontmatter missing name")
+    if not re.search(r"^description:\s*", m.group(1), re.M):
+        errors.append(f"{sk}: frontmatter missing description")
+
+pat = re.compile(r"`((?:stages|rules|templates|benchmarks|scripts)/[A-Za-z0-9_./-]+)`")
+for p in sorted(skill_root.rglob("*.md")):
+    text = p.read_text(encoding="utf-8")
+    for m in pat.finditer(text):
+        ref = m.group(1)
+        if not (skill_root / ref).exists():
+            errors.append(f"Broken ref in {p.relative_to(root)}: {ref}")
+
+for link in re.findall(r"\]\(\./([^)]+)\)", (root / "README.md").read_text(encoding="utf-8")):
+    if not (root / link).exists():
+        errors.append(f"Broken README link: ./{link}")
+
+try:
+    import yaml
+    yaml.safe_load((skill_root / "skills.yaml").read_text(encoding="utf-8"))
+    print("[OK]   skills.yaml parsed cleanly")
+except ImportError:
+    print("[NOTE] PyYAML not installed; skipping strict YAML parse")
+except Exception as exc:
+    errors.append(f"skills.yaml parse error: {exc}")
+
+if errors:
+    for e in errors:
+        print(f"[FAIL] {e}")
+    sys.exit(1)
+
+print("[OK]   frontmatter and internal/README links valid")
+PY
 
 if [[ "$FAIL" -ne 0 ]]; then
   echo "Validation failed." >&2

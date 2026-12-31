@@ -18,7 +18,7 @@
    - Capture: direct competitors, similar solutions, pricing/business models, common user complaints, and gaps worth exploiting.
 4. **Create Dual Artifacts:**
    - **`.md` (agent source of truth):** Create `YoncraftGuide.md` from `templates/YoncraftGuide.template.md` and populate **Stage 01** minimally and crisply.
-   - **`.pdf` (human source of truth):** Render a clean, professional Discovery Summary PDF using `templates/pdf-template.html` (zero emojis, zero border-on-border clutter, zero AI filler).
+   - **`.pdf` (human source of truth):** Render a clean Discovery Summary PDF via `node scripts/export-pdf.mjs YoncraftGuide.md docs/Discovery.pdf --stage "Stage 01"` (uses `templates/pdf-template.html`; zero emojis, zero border-on-border clutter, zero AI filler).
 5. **Pause and hand off:** Ask the user to reply (in chat or PDF/text) with corrections, missing context, or answers before moving to Stage 02.
 
 ## Exit Gate

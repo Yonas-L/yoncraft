@@ -1,23 +1,26 @@
-# Stage 03 — Architecture Recommendation
+# Stage 04 — Final Decision & Locked Blueprint
 
-**Goal:** Give the user **3 concrete, distinct architecture options** — with honest tradeoffs, future scalability, and early decisions worth getting right now.
+**Goal:** Lock every architectural, repo, deployment, database, security, and skill decision into the **final source of truth** (`.md` for AI agents + `.pdf` for the human).
 
 ## Actions
-1. **Write the Top 3 Recommended Architectures into `YoncraftGuide.md`**, comparing them side-by-side in a table + short breakdown each:
-   - **Architecture pattern:** e.g., Modular Monolith vs. Separate API + SPA vs. Monorepo (and why).
-   - **SDLC:** e.g., Trunk-based / GitHub Flow, TDD vs. pragmatic service tests, release cadence.
-   - **Chosen stack / framework:** Exact language, backend, frontend, mobile (if planned), and why it fits the team + timeline + local hosting.
-   - **Database design direction:** Engine (Postgres/MySQL/SQLite/etc.), key modeling choices, multi-tenancy strategy if needed.
-   - **Performance & scaling path:** Apply `rules/performance.md` thresholds (caching/Redis, queues, read replicas, statelessness).
-   - **Deployment sketch:** VPS git-pull vs. Docker + GitHub Actions vs. artifact/PaaS deploy.
-   - **Security posture:** High-level notes from `rules/security.md`.
-   - **Pros / Cons / Best Fit / Cost Range.**
-2. **State ONE clear Best-Fit Recommendation** (do not fence-sit).
-3. **List "Worth Structuring Right Early":**
-   - Small decisions that are cheap today and painful to retrofit later (e.g., UUID/ULID vs. int IDs, soft deletes/audit logs, API versioning, strict env separation, auth boundary, money stored as integer minor units).
-4. **Identify candidate stack skills** from `skills.yaml` (e.g., Laravel Boost + Pest for Laravel, `vercel-react-best-practices` for React/Next.js) so the user knows what ecosystem skills will activate once decided.
-5. **Pause and await the user's decision.**
+1. **Incorporate the user's Stage 03 answers** and resolve any remaining open decisions.
+2. **Update `YoncraftGuide.md` with the Locked Blueprint:**
+   - Architecture (monolith / modular monolith / separate / microservices / monorepo).
+   - GitHub setup: org vs. personal, repository layout, branch strategy, branch protection rules, PR checks.
+   - Environments: `dev` -> `staging` -> `prod`, secret management, backups.
+   - Deployment method: artifact deploy vs. VPS git pull vs. Docker + GitHub Actions CI/CD (with rollback step).
+   - Framework & language versions.
+   - Database engine & high-level schema strategy.
+   - SDLC & testing mode (TDD or service-first tests, CI gate).
+   - Product scope flags: Admin panel (`yes/no`), SEO (`yes/no`), multi-platform roadmap, concurrency target, Redis/caching (`yes/no/deferred`).
+   - Active external & stack skills recorded (exact repo + pinned commit policy).
+   - Finalized Mermaid diagrams (architecture, deployment/CI/CD pipeline, high-level data flow).
+3. **Anti-slop quality audit on content:**
+   - No filler paragraphs, no buzzword soup, no contradictions between sections, no missing answers from Stages 01–03.
+   - Check every diagram renders cleanly (no syntax errors, no ASCII fallbacks).
+4. **Generate the Final Blueprint PDF** via `node scripts/export-pdf.mjs YoncraftGuide.md docs/YoncraftGuide.pdf --stage "Stage 04" --status "locked"` (editorial A4 via `templates/pdf-template.html`, inline Mermaid SVGs via `mmdc` or `--mermaid-cdn`, clean typography, running header/footer, page numbers).
+5. **Present both files (`.md` + `.pdf`) and wait for explicit user confirmation.**
 
 ## Exit Gate
-- Top 3 architectures, comparison matrix, best-fit recommendation, and early-structure notes written in `YoncraftGuide.md`.
-- User explicitly chooses an architecture (or requests revisions) -> proceed to `stages/04-final-blueprint.md`.
+- Final `YoncraftGuide.md` and Final Blueprint `.pdf` delivered.
+- User confirms diagrams & content are clean, accurate, and zero AI slop -> proceed to `stages/05-scaffold-and-run.md`.

@@ -74,9 +74,12 @@ To persist **`yoncraft-voice`** and the **`yoncraft`** pointer on new chats, cop
 ```text
 yoncraft/
 ├── README.md
+├── CONTRIBUTING.md
 ├── LICENSE
 ├── install.sh
+├── .github/workflows/         # Automated validation CI
 ├── adapters/                  # Thin root-rule pointers (AGENTS, CLAUDE, GEMINI)
+├── examples/                  # Sample completed YoncraftGuide.md + progress.md
 └── skills/
     ├── yoncraft/
     │   ├── SKILL.md           # Lean core orchestrator (always loaded)
@@ -85,10 +88,25 @@ yoncraft/
     │   ├── rules/             # yoclinup, engineering, backend-and-qa, performance, security
     │   ├── templates/         # Guide, progress, user stories, domain skill, HTML->PDF
     │   ├── benchmarks/        # ui/do/ & ui/dont/ visual reference library spec
-    │   └── scripts/           # check-skills.sh & validate-skill.sh
+    │   └── scripts/           # check-skills.sh, export-pdf.mjs, validate-skill.sh
     └── yoncraft-voice/
         └── SKILL.md           # Opt-in chat persona (persists across new chats)
 ```
+
+## Export Any `.md` Guide to Clean A4 PDF
+
+```bash
+node skills/yoncraft/scripts/export-pdf.mjs examples/sample-project/YoncraftGuide.md /tmp/YoncraftGuide.pdf \
+  --project "Kora Inventory" --stage "Stage 04" --status "locked"
+```
+
+Uses headless Chrome/Chromium directly (zero npm dependencies). If `mmdc` (`@mermaid-js/mermaid-cli`) is installed, Mermaid blocks render to offline inline SVG; or pass `--mermaid-cdn` to render via Mermaid in headless Chrome.
+
+---
+
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md). See a worked example in [examples/sample-project/YoncraftGuide.md](./examples/sample-project/YoncraftGuide.md).
 
 ---
 

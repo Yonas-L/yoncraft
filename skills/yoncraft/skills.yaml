@@ -29,6 +29,23 @@ tiers:
 
   # Core job picks — checked during Stage 00 (bootstrap).
   by_job:
+    discovery_and_existing_repos:
+      optional:
+        - id: grill-me
+          required: false
+          note: "Optional structured interview skill for resolving design decisions during Stages 01–03."
+          fallback: "Use yoncraft Stage 01–03 question batches directly."
+        - id: grill-with-docs
+          required: false
+          note: "Optional docs-backed interview workflow for complex specs."
+        - id: infer-conventions
+          required: false
+          note: "Useful in Stage 00 on existing codebases to detect local conventions before planning."
+          fallback: "Inspect top-level manifests and existing rule files manually."
+        - id: find-skills
+          required: false
+          note: "Discovery helper ONLY. Never auto-install what search returns; verify repo + pin commit SHA first."
+
     research:
       preferred:
         - id: built-in-web-search
@@ -45,27 +62,27 @@ tiers:
       preferred:
         - id: html-to-a4-pdf
           required: true
-          type: built-in-template
-          path: "templates/pdf-template.html"
-          note: "Editorial HTML -> headless Chrome/Playwright A4 PDF with inline Mermaid SVGs. Zero framework dependency."
+          type: built-in-script
+          path: "scripts/export-pdf.mjs"
+          note: "Zero-dependency Markdown -> editorial HTML -> headless Chrome A4 PDF (templates/pdf-template.html)."
       optional:
         - id: anthropic-pdf
           required: false
           note: "Optional PDF manipulation/extraction helper if installed."
         - id: manual-creation
           required: false
-          note: "Recommended local/optional skill for screenshot-backed user training manuals and handover PDFs."
+          note: "Recommended for screenshot-backed PDF user training manuals, developer handovers, and credentials directories."
         - id: laravel-pdf
           required: false
           stack: laravel
-          note: "Optional when the target project itself is Laravel (Spatie Browsershot/HTML->PDF)."
+          note: "Optional when the target project itself generates PDFs in Laravel (Spatie Browsershot/HTML->PDF)."
 
     diagrams:
       preferred:
         - id: mermaid
           required: true
           type: built-in-syntax
-          note: "Plain Mermaid inside .md files; rendered to SVG when exporting the human .pdf. Never use ASCII arrows in final docs."
+          note: "Plain Mermaid inside .md files; rendered to SVG via mmdc or browser during PDF export. Never use ASCII arrows in final docs."
       optional:
         - id: archify
           required: false
@@ -79,12 +96,24 @@ tiers:
           note: "Default UI/design craft skill. Independent benchmarks conflict between impeccable and ui-ux-pro-max; test both on one real screen if unsure."
           fallback: "Enforce rules/yoclinup.md + benchmarks/ directly."
       optional:
+        - id: awwwards
+          required: false
+          note: "High-craft showcase, landing page, brand launch, and portfolio builds (pair with yoclinup.md restraint)."
+        - id: design-taste-frontend
+          required: false
+          note: "Anti-slop company/product/SaaS frontend system and browser finish gate."
         - id: ui-ux-pro-max
           required: false
-          note: "Strong alternate design-system/palette/UX guideline skill."
+          note: "Strong alternate design-system, palette, font-pairing, and UX guideline skill."
         - id: frontend-design
           required: false
           note: "Optional distinctive visual direction helper."
+        - id: shadcn
+          required: false
+          note: "Recommended when the project uses shadcn/ui components and registries."
+        - id: tailwindcss-development
+          required: false
+          note: "Helpful for Tailwind CSS conventions and responsive utilities."
 
     visual_qa:
       preferred:
@@ -93,25 +122,39 @@ tiers:
           note: "Browser automation for live UI/responsive/interaction verification."
           fallback: "Playwright CLI script or manual screenshot audit checklist."
       optional:
+        - id: jury
+          required: false
+          note: "Evidence-based site review/scoring (screenshots on desktop + phone + reduced motion, LCP, CLS, axe, focus, hover)."
         - id: web-design-guidelines
           required: false
           note: "Optional automated UI/accessibility guideline audit."
 
   # Stack skills — discovered & activated in Stage 04 / 05 ONLY when that stack is chosen.
-  # Add exact verified source repo + pinned commit SHA before distributing an auto-install entry.
+  # Add exact verified source repo + pinned commit SHA before enabling any scripted install.
   stack_examples:
     - stack: laravel
       skills:
         - id: laravel-boost
-          owns: "Laravel idioms, Artisan generators, Pest/PHPUnit testing, Eloquent conventions"
-          note: "Official Laravel ecosystem guidance."
+          owns: "Official Laravel ecosystem guidance, Artisan generators, conventions"
+        - id: laravel-best-practices
+          owns: "Eloquent, routing, validation, queues, caching, migrations, DB performance, security"
+        - id: testing-best-practices
+          owns: "Feature/endpoint tests, isolation, assertions, security tests, test data"
         - id: pest-testing
           owns: "Pest test syntax and assertions"
+        - id: laravel-audit
+          owns: "Full codebase audit suite (architecture, conventions, database, dsa, performance, security, testing)"
+        - id: socialite-development
+          owns: "OAuth / social login flows (only when social auth is required)"
+        - id: laravel-pdf
+          owns: "In-app PDF generation via Spatie laravel-pdf (only when app outputs PDFs)"
 
     - stack: react-nextjs
       skills:
         - id: vercel-react-best-practices
           owns: "React/Next.js rendering, server/client boundaries, performance idioms"
+        - id: shadcn
+          owns: "shadcn/ui components, theming, and accessible primitives"
 
     - stack: generic-other
-      note: "For Django/FastAPI, Go, Rust, Flutter, etc., ask the user to approve any exact official skill repo before installing. Record active stack skills inside YoncraftGuide.md."
+      note: "For Django/FastAPI, Go, Rust, Flutter, etc., ask the user to approve any exact official skill repo + pinned commit before installing. Record active stack skills inside YoncraftGuide.md."

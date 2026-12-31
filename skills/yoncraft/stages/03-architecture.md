@@ -1,29 +1,23 @@
-# Stage 02 — Feasibility & Reality Check
+# Stage 03 — Architecture Recommendation
 
-**Goal:** Stress-test assumptions, surface gaps and unnecessary overhead, and visualize the system with **real block diagrams** (never ASCII arrows).
+**Goal:** Give the user **3 concrete, distinct architecture options** — with honest tradeoffs, future scalability, and early decisions worth getting right now.
 
 ## Actions
-1. **Ask feasibility follow-up questions (one concise batch):**
-   - **Planned architecture:** Any architecture/stack already in mind?
-   - **Budget & hosting:** Monthly infra budget, hosting preference (VPS, cloud, serverless, local/on-prem), and dev environment budget.
-   - **Team & communication:** Solo or team? How will devs/stakeholders communicate and track work?
-   - **Git & repo setup:** GitHub already set up? Personal or Organization? Private or open-source?
-   - **Expansion path:** Likely future expansion (web -> mobile app, desktop, public API, multi-tenant)?
-   - **Product flags:** Admin panel required? SEO required? Expected users & concurrent peak?
-2. **Wait for user answers.**
-3. **Re-read `YoncraftGuide.md` and audit critically:**
-   - Verdict: **Feasible / Feasible with Adjustments / High Risk** (with blunt, specific reasons).
-   - **Gaps:** Missing compliance, payment, auth, backup, monitoring, or operational pieces.
-   - **Unnecessary overhead / over-complication:** Call out anything overkill for the actual problem, timeline, and budget (e.g., microservices for a 2-person MVP, Kubernetes when one VPS + Docker works, Redis before read volume justifies it).
-   - Load `rules/performance.md` briefly to sanity-check scale thresholds.
-4. **Generate real diagrams (Mermaid -> SVG in PDF):**
-   - System context / high-level flow diagram (`flowchart LR` or `TD`).
-   - Core user journey / data flow diagram.
-   - **Banned:** ASCII diagrams (`->`, `--`, `__`, box-drawing art) in final docs or PDFs.
-5. **Update `YoncraftGuide.md`** with the Feasibility Report, Gap/Overhead Audit, and Mermaid diagrams. Export an updated `.pdf` if helpful for user review.
+1. **Write the Top 3 Recommended Architectures into `YoncraftGuide.md`**, comparing them side-by-side in a table + short breakdown each:
+   - **Architecture pattern:** e.g., Modular Monolith vs. Separate API + SPA vs. Monorepo (and why).
+   - **SDLC:** e.g., Trunk-based / GitHub Flow, TDD vs. pragmatic service tests, release cadence.
+   - **Chosen stack / framework:** Exact language, backend, frontend, mobile (if planned), and why it fits the team + timeline + local hosting.
+   - **Database design direction:** Engine (Postgres/MySQL/SQLite/etc.), key modeling choices, multi-tenancy strategy if needed.
+   - **Performance & scaling path:** Apply `rules/performance.md` thresholds (caching/Redis, queues, read replicas, statelessness).
+   - **Deployment sketch:** VPS git-pull vs. Docker + GitHub Actions vs. artifact/PaaS deploy.
+   - **Security posture:** High-level notes from `rules/security.md`.
+   - **Pros / Cons / Best Fit / Cost Range.**
+2. **State ONE clear Best-Fit Recommendation** (do not fence-sit).
+3. **List "Worth Structuring Right Early":**
+   - Small decisions that are cheap today and painful to retrofit later (e.g., UUID/ULID vs. int IDs, soft deletes/audit logs, API versioning, strict env separation, auth boundary, money stored as integer minor units).
+4. **Identify candidate stack skills** from `skills.yaml` (e.g., `laravel-boost` + `laravel-best-practices` + `testing-best-practices` for Laravel, `vercel-react-best-practices` for React/Next.js) so the user knows what ecosystem skills will activate once decided.
+5. **Pause and await the user's decision.**
 
 ## Exit Gate
-- All feasibility questions answered and analyzed.
-- Gaps and over-engineering explicitly called out.
-- Real Mermaid block diagrams added to `YoncraftGuide.md`.
-- User reviewed -> proceed to `stages/03-architecture.md`.
+- Top 3 architectures, comparison matrix, best-fit recommendation, and early-structure notes written in `YoncraftGuide.md`.
+- User explicitly chooses an architecture (or requests revisions) -> proceed to `stages/04-final-blueprint.md`.

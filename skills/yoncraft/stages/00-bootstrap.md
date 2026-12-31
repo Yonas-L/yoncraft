@@ -5,7 +5,7 @@
 ## Actions
 1. **Check project state:**
    - Is this a **new (greenfield)** project or an **existing** codebase?
-   - If **existing**: check ONLY top-level layout, package/build manifest(s), existing `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` / `.agents/` / `.claude/` rules, and `YoncraftGuide.md` (if present). Do NOT read the entire codebase.
+   - If **existing**: check ONLY top-level layout, package/build manifest(s), existing `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` / `.agents/` / `.claude/` rules, and `YoncraftGuide.md` (if present). Do NOT read the entire codebase. If `infer-conventions` is installed, use it to capture local conventions cheaply.
    - Summarize the general idea of what is already built in <= 6 bullets.
 2. **Check available skills against `skills.yaml`:**
    - Run `scripts/check-skills.sh` (if shell is available) or inspect the host's active skills directory.
